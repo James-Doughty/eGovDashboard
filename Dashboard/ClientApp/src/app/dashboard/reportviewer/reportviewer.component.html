@@ -1,0 +1,16 @@
+@if(source)
+{
+<div>
+  @if(dialogRef)
+  {
+  <div (click)="close()" class="d-flex justify-content-end">
+    <mat-icon>
+      close
+    </mat-icon>
+  </div>
+  }
+  <div class="iframe-container">
+    <iframe #reportServerIframe [src]="source" scrolling="no"></iframe>
+  </div>
+</div>
+}

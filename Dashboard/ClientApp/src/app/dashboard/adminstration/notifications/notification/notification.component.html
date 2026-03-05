@@ -1,0 +1,98 @@
+<section class="dashboard-adminstration-notifications-notification">
+  @if(!loadingNotificationTypes && !loadingNotification)
+  {
+  <div class="popup-container">
+    <div class="popup-content">
+      <div class="header">
+        <span class="h5">{{ action }} Notification</span>
+      </div>
+      <form #notificationForm="ngForm" name="form" id="=form">
+        <div>
+          <select class="styled-dropdown" [(ngModel)]="notificationTypeId" required id="notificationType" name="notificationType">
+            <option value="" disabled>Select an Notification Type</option>
+            @for (notificationType of notificationTypes; track notificationType.id) {
+            <option [value]="notificationType.id">
+              {{ notificationType.type }}
+            </option>
+            }
+          </select>
+          @if(notificationTypeId)
+          {
+          <div class="d-flex">
+            <dynamic-configuration-setting [setting]="configuration" [allowEnabled]="false"></dynamic-configuration-setting>
+          </div>
+          }
+        </div>
+        @if(notificationTypeId)
+        {
+        <div class="merchant-grid">
+          <kendo-grid [data]="merchants"
+                      [navigable]="true"
+                      #gridview
+                      [resizable]="true"
+                      [sortable]="true"
+                      [selectable]="true"
+                      [filterable]="true">
+            <kendo-grid-column class="kendo-grid-column-no-padding" field="merchant">
+              <ng-template kendoGridFilterCellTemplate let-filter>
+                <input type="text" [(ngModel)]="name_filter" id="merchantFilter" class="merchant-filter" name="merchantFilter" />
+              </ng-template>
+              <ng-template kendoGridHeaderTemplate
+                           let-column
+                           let-columnIndex="columnIndex">
+                Merchant Name
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                <span>
+                  <span class="check-box-overlay">
+                  </span>
+                  <mat-checkbox (click)="$event.preventDefault()"
+                                [checked]="hasMerchantAccess(dataItem?.id)"></mat-checkbox>
+                  <label>{{dataItem?.merchant_Name}}</label>
+                </span>
+                <span>
+                  <mat-checkbox [checked]="hasMerchantAccess(dataItem?.id)" (click)="changeMerchantLevelAccess(dataItem?.id)">All</mat-checkbox>
+                </span>
+              </ng-template>
+            </kendo-grid-column>
+            <ng-template kendoGridDetailTemplate let-dataItem>
+              <kendo-grid [data]="dataItem?.terminals"
+                          #terminalGridview
+                          [resizable]="true">
+                <kendo-grid-column class="kendo-grid-column-no-padding" field="terminal_Name">
+                  <ng-template kendoGridHeaderTemplate
+                               let-column
+                               let-columnIndex="columnIndex">
+                    Terminal Name
+                  </ng-template>
+                  <ng-template kendoGridCellTemplate let-dataItemTermial let-rowIndex="rowIndex">
+                    <span>
+                      <mat-checkbox [checked]="hasTerminalAccess(dataItemTermial?.id)"
+                                    (click)="changeTerminalAccess(dataItem?.id, dataItemTermial?.id)"></mat-checkbox>
+                    </span>
+                    <span>
+                      <label>{{dataItemTermial?.terminal_Name}}</label>
+                    </span>
+                  </ng-template>
+                </kendo-grid-column>
+              </kendo-grid>
+            </ng-template>
+          </kendo-grid>
+        </div>
+        }
+        @if(notificationTypeId)
+        {
+        <div class="buttons d-flex justify-content-evenly mt-3">
+          <button class="save-merchant-button btn btn-success m-1" mat-button (click)="save()">
+            Save
+          </button>
+          <button class="save-merchant-button btn btn-success m-1" mat-button (click)="cancel()">
+            Cancel
+          </button>
+        </div>
+        }
+      </form>
+    </div>
+  </div>
+  }
+</section>

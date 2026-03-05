@@ -1,0 +1,11 @@
+.invoice {
+  display: flex;
+}
+
+.invoice .invoice-details {
+  position: sticky;
+  top: 0;
+  max-height: 100vh; /* Adjust this value as needed */
+  overflow-y: auto;
+  right: 0;
+}

@@ -1,0 +1,79 @@
+<div class="h5">Email Invoice</div>
+<section class="invoice d-flex">
+  <div class="d-flex flex-column">
+    <div class="d-flex">
+      <div>
+        <mat-form-field>
+          <mat-label>Month</mat-label>
+          <mat-select [(ngModel)]="selectedMonth">
+            @for (month of months;track month.value) {
+            <mat-option [value]="month.value">
+              {{ month.name }}
+            </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="px-2">
+        <mat-form-field>
+          <mat-label>Year</mat-label>
+          <mat-select [(ngModel)]="selectedYear">
+            @for (year of years;track year) {
+            <mat-option [value]="year">
+              {{ year }}
+            </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+    <div>
+      @if(invoice_email_send)
+      {
+      @if(invoice_email_send.length > 0)
+      {
+      <mat-checkbox [checked]="false"
+                    name="check_all"
+                    (click)="changeCheckStatus(true, $event)"
+                    id="check_all">Check All</mat-checkbox>
+      <mat-checkbox [checked]="false"
+                    name="uncheck_all"
+                    (click)="changeCheckStatus(false, $event)"
+                    id="uncheck_all">Uncheck All</mat-checkbox>
+      <button mat-raised-button color="primary" class="btn btn-success mx-5" (click)="send()">Send</button>
+      <kendo-grid [data]="invoice_email_send">
+        <kendo-grid-column field="name" title="Name">
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <mat-checkbox name="send_email"
+                          [(ngModel)]="dataItem.send"
+                          id="send_email">{{dataItem.name}}</mat-checkbox>
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="invoice_Number" title="Invoice #">
+        </kendo-grid-column>
+        <kendo-grid-column field="eMail_Address" title="Email">
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <div class="text-break">{{dataItem.eMail_Address}}</div>
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="subject" title="Subject">
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <div [innerHTML]="dataItem.subject"></div>
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="message" title="Message">
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <div [innerHTML]="dataItem.message"></div>
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="message" title="">
+          <ng-template kendoGridCellTemplate let-dataItem>
+            <span (click)="edit_Email(dataItem)" class="btn btn-link">Edit</span>
+          </ng-template>
+        </kendo-grid-column>
+      </kendo-grid>
+      }
+      }
+    </div>
+  </div>
+</section>

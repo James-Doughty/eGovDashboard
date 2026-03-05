@@ -1,0 +1,31 @@
+.button_2fa {
+  background: #125eef;
+  font-size: 14px;
+  margin-top: 30px;
+  padding: 16px 20px;
+  border-radius: 26px;
+  border: 1px solid #D4D3E8;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: 0px 2px 2px #5C5696;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.button_2fa_verify {
+  width: 150px;
+}
+
+
+.verificationCode
+{
+    width: 45px;
+    font-size: 30pt;
+}
+
+.retry {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+}

@@ -1,0 +1,26 @@
+<section class="void-cancel">
+  <div class="popup-container">
+    <div class="popup-content">
+      <div>
+        <label>Are you sure you want to cancel the void on</label>{{iotptrans_Id}}?
+        <div>
+          <div class="comments-label">
+            Comments:
+          </div>
+          <kendo-textarea placeholder="Add any additional comments"
+                          [rows]="3"
+                          [(ngModel)]="comments"
+                          class="comments"
+                          resizable="vertical">
+          </kendo-textarea>
+        </div>
+        <div class="buttons">
+          <button class="cancle-void-button" mat-button (click)="onVoidClick()">Yes - Cancel Void</button>
+          <button class="close-button" mat-button (click)="onCloseClick()">No</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+

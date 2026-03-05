@@ -1,0 +1,48 @@
+<section class="dashboard-adminstration-user">
+  <h2 mat-dialog-title>Process Payment</h2>
+  <mat-dialog-content >
+    <form #process_payment="ngForm">
+      <div>
+        <input type="checkbox" [(ngModel)]="service_fee" name="service_fee" />Add Service Fee
+      </div>
+      <div class="form-group">
+        <div class="input-group">
+          <label class="label d-block">Trans Id (Last Part after &commat;)</label>
+          <input type="text" [(ngModel)]="iotptransId" name="iotptransId" />
+        </div>
+        <div class="input-group">
+          <label class="label d-block">Merchant Descriptor for Card Statement</label>
+          <input type="text" [(ngModel)]="merchant_descriptor" name="merchant_descriptor" maxlength="12" />
+        </div>
+        <div class="input-group">
+          <label class="label d-block">Product for Card Statement</label>
+          <input type="text" [(ngModel)]="product_descriptor" name="product_descriptor" maxlength="12" />
+        </div>
+        <div class="input-group">
+          <label class="label d-block">Phone for Card Statement</label>
+          <input type="text" [(ngModel)]="phone" name="phone" maxlength="10" />
+        </div>
+        <div class="input-group">
+          <label class="label d-block">Payment Deposit Location</label>
+          @for(account of accounts; track account.tid)
+          {
+          <profile-payment-merchant-terminal (terminalChange)="setTerminal(account,$event)"
+                                             (merchantChange)="setMerchant(account,$event)">
+          </profile-payment-merchant-terminal>
+          @if(account.mid && account.tid){
+          <label>Payment Amount:</label>
+          <kendo-numerictextbox [(ngModel)]="account.amount" [min]="0" [format]="'#'"
+                                [decimals]="0" [autoCorrect]="true" name="amount_{{$index}}"
+                                [spinners]="false" [step]="0" required>
+          </kendo-numerictextbox>
+          }
+          }
+        </div>
+      </div>
+    </form>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <button class="btn btn-success m-1" mat-button [disabled]="!isValid() || isProcessing" (click)="addLineItem()">Add Line Item</button>
+    <button class="btn btn-success m-1" mat-button [disabled]="!isValid() || isProcessing" (click)="makePayment()">Make Payment</button>
+  </mat-dialog-actions>
+</section>

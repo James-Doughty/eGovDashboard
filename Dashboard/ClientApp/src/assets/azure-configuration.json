@@ -1,0 +1,31 @@
+{
+  "msal": {
+    "auth": {
+      "clientId": "5ac3e43b-b6ed-48cf-8c6b-02356f1646e7",
+      "authority": "https://login.microsoftonline.com/fc94f18b-f843-4fb4-98d1-d83329fc0c2c/",
+      "redirectUri": "https://localhost:4200/",
+      "postLogoutRedirectUri": "https://localhost:4200/",
+      "navigateToLoginRequestUrl": true
+    },
+    "cache": {
+      "cacheLocation": "sessionStorage",
+      "storeAuthStateInCookie": true
+    }
+  },
+  "guard": {
+    "interactionType": "redirect",
+    "authRequest": {
+      "scopes": [ "api://5ac3e43b-b6ed-48cf-8c6b-02356f1646e7/User" ]
+    },
+    "loginFailedRoute": "/login-failed"
+  },
+  "interceptor": {
+    "interactionType": "redirect",
+    "protectedResourceMap": [
+      [
+        "https://graph.microsoft.com/v1.0/me",
+        [ "user.read" ]
+      ]
+    ]
+  }
+}

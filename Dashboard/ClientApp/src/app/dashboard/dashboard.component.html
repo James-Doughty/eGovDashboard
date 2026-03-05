@@ -1,0 +1,106 @@
+<inactivity></inactivity>
+@if (!loading) {
+<div [class.gradient-custom]="password_expired">
+  @if (password_expired) {
+  <div>
+    <password-expired (statusChanged)="refreshUser($event)"></password-expired>
+  </div>
+  }
+  @if (!password_expired) {
+  <section class="dashboard">
+    <header></header>
+    <menubar></menubar>
+    @if (component === 'dashboard') {
+    <div>
+      <dashboard-summary></dashboard-summary>
+    </div>
+    }
+    @if (component === 'transactions') {
+    <div>
+      <transactions></transactions>
+    </div>
+    }
+    @if (component === 'transaction-details') {
+    <div>
+      <dashboard-transaction></dashboard-transaction>
+    </div>
+    }
+    @if (component === 'merchant-terminal') {
+    <div>
+      <merchant-terminal></merchant-terminal>
+    </div>
+    }
+    @if (component === 'user-management') {
+    <div>
+      <user-management></user-management>
+    </div>
+    }
+    @if (component === 'reportviewer') {
+    <div>
+      <reportviewer></reportviewer>
+    </div>
+    }
+    @if (component === 'account') {
+    <div>
+      <account></account>
+    </div>
+    }
+    @if (component === 'security') {
+    <div>
+      <security></security>
+    </div>
+    }
+    @if (component === 'payment-brand') {
+    <div>
+      <payment-brand></payment-brand>
+    </div>
+    }
+    @if (component === 'mass-refund-void') {
+    <div>
+      <mass-refund-void></mass-refund-void>
+    </div>
+    }
+    @if (component === 'invoice') {
+    <div>
+      <invoice></invoice>
+    </div>
+    }
+    @if (component === 'invoice-send') {
+    <div>
+      <invoice-send></invoice-send>
+    </div>
+    }
+    @if (component === 'invoice-setup') {
+    <div>
+      <invoice-groups></invoice-groups>
+    </div>
+    }
+    @if (component === 'account-type-configuration') {
+    <div>
+      <account-type-configuration></account-type-configuration>
+    </div>
+    }
+    @if (component === 'devices') {
+    <div>
+      <devices></devices>
+    </div>
+    }
+    @if (component === 'notifications') {
+    <div>
+      <notifications></notifications>
+    </div>
+    }
+    @if (component === 'profile') {
+    <div>
+      <profile></profile>
+    </div>
+    }
+    @if (component === 'profiles') {
+    <div>
+      <profiles></profiles>
+    </div>
+    }
+  </section>
+  }
+</div>
+}

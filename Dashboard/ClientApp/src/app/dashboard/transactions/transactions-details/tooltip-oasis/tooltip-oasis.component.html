@@ -1,0 +1,30 @@
+<section class="dashboard-transactions-transactions-details-tooltip-oasis">
+  <div class="date-processed">
+    <label class="date-processed-label">Date Processed:</label>
+    <span class="date-processed">{{deposit!.date_Processed | date:'MM/dd/yyyy'}}</span>
+  </div>
+  <div class="cr-wrapper">
+    <label class="cr-label">CR:</label>
+    <span class="cr">{{deposit!.cr_Number}}</span>
+  </div>
+  @if (deposit!.re_Number?.trim()) {
+    <div class="cr-re-number">
+      <div>RE:</div>
+      @for (re_doc of parseReDoc(); track re_doc) {
+        <span class="re-doc">
+          {{re_doc}}
+        </span>
+      }
+    </div>
+  }
+  <div class="cr-status">
+    <label class="status-label">Status:</label>
+    <label class="status">{{deposit!.status}}</label>
+  </div>
+  @if (chargeBack) {
+    <div class="chargeback-wrapper">
+      <label class="chargeback-label">Charge Back:</label>
+      <span class="chargeback">{{chargeBack}}</span>
+    </div>
+  }
+</section>

@@ -1,0 +1,23 @@
+.inactivity-wrapper {
+  background-color: rgba(102, 102, 102, 0.64);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.inactivity-warning {
+  justify-content: center;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  background-image: linear-gradient(180deg, hsl(240deg 100% 20%) 0%, hsl(225deg 100% 40%) 33%, hsl(225deg 100% 40%) 67%, hsl(240deg 100% 20%) 100%);
+  display: flex;
+  color: white;
+  font-size: 25px;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}

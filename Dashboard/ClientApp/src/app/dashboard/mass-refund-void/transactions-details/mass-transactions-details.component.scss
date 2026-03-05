@@ -1,0 +1,55 @@
+
+.totalAmount {
+  margin-left: 30px
+}
+.totalCount {
+  margin-left: 10px
+}
+
+.grid-viewport {
+  height: 100vh;
+  width: 100%;
+}
+
+.grid-item {
+  height: 20px;
+  width: 100%;
+}
+
+.main-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+.search
+{
+    padding-right: 20px;
+    display: flex;
+    color: black;
+}
+
+
+/*.gridView {
+  height:100%;
+  max-height: 60vh;
+}
+*/
+.search-input {
+  padding-right: 30px; /* Adjust the value based on your icon size and spacing */
+  width: 200px; /* Set the width of the search box as per your requirement */
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  right: 10px; /* Adjust the value based on your desired icon position */
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.search-box {
+  position: relative;
+  display: inline-block;
+}

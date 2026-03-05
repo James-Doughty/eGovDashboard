@@ -1,0 +1,122 @@
+<ng-template #merchant_template let-anchor>
+  <merchant-terminal-tooltip-terminal [merchant]="merchant(anchor.nativeElement.getAttribute('data-merchantId'))"></merchant-terminal-tooltip-terminal>
+</ng-template>
+
+<section class="merchant-terminal">
+  @if (!initalLoad) {
+    <span class="main-container">
+      <span class="merchant-terminals">
+        @if (!loading) {
+          <span class="fa fa-refresh merchant-terminals-fa-refresh" (click)="refresh()"></span>
+        }
+        @if (loading) {
+          <span class="fa fa-refresh fa-spin merchant-terminals-fa-spin"></span>
+        }
+        <label class="merchant-terminals-totalCount">Total Count:</label>{{ totalCount  | number}}
+      </span>
+      <i class="fa fa-solid fa-plus" (click)="showAddMerchant()"></i>
+    </span>
+  }
+  <div class="grid-container">
+    @if (!initalLoad) {
+      <kendo-grid [data]="gridView"
+        (scrollBottom)="loadNextResults()"
+        [navigable]="true"
+        #gridview
+        [resizable]="true"
+        [sort]="sort"
+        [sortable]="true"
+        [class]="'gridView gridViewBottomPadding'"
+        (sortChange)="sortChange($event)"
+        [filterable]="true"
+        >
+        <kendo-grid-column class="kendo-grid-column-no-padding" field="merchant_Name">
+          <ng-template kendoGridFilterCellTemplate let-filter>
+            <input type="text" [(ngModel)]="merchant_Name" id="merchant_NameFilter" class="merchant-name-filter" />
+          </ng-template>
+          <ng-template kendoGridHeaderTemplate
+            let-column
+            let-columnIndex="columnIndex">
+            Merchant
+          </ng-template>
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <label>{{dataItem?.merchant_Name}}</label>
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column class="kendo-grid-column-no-padding" field="mid">
+          <ng-template kendoGridFilterCellTemplate let-filter>
+            <input type="text" [(ngModel)]="mid" id="midFilter" class="mid-filter" />
+          </ng-template>
+          <ng-template kendoGridHeaderTemplate
+            let-column
+            let-columnIndex="columnIndex">
+            MID
+          </ng-template>
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <div class="d-flex justify-content-between">
+              <label>{{dataItem?.mid}}</label>
+              <div class="edit-icon" (click)="showEditMerchant(dataItem?.id)"></div>
+            </div>
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column class="kendo-grid-column-no-padding" field="short_Name">
+          <ng-template kendoGridFilterCellTemplate let-filter>
+            <input type="text" [(ngModel)]="shortName" id="shortNameFilter" class="short-name-filter" />
+          </ng-template>
+          <ng-template kendoGridHeaderTemplate
+            let-column
+            let-columnIndex="columnIndex">
+            Short Name
+          </ng-template>
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <label>{{dataItem?.short_Name}}</label>
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column class="kendo-grid-column-no-padding" field="stateorg">
+          <ng-template kendoGridFilterCellTemplate let-filter>
+            <input type="text" [(ngModel)]="state_Orginization" id="state_OrginizationFilter" class="state-org-filter" />
+          </ng-template>
+          <ng-template kendoGridHeaderTemplate
+            let-column
+            let-columnIndex="columnIndex">
+            Org
+          </ng-template>
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <label>{{dataItem?.state_Orginization}}</label>
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column class="kendo-grid-column-no-padding text-end" field="terminals" [filterable]="false"
+          [width]="100">
+          <ng-template kendoGridHeaderTemplate
+            let-column
+            let-columnIndex="columnIndex">
+            Terminals
+          </ng-template>
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            @if (dataItem?.terminals?.length > 0) {
+              <span
+                kendoTooltip
+                position="left"
+                filter="span.merchant_template_data"
+                [tooltipTemplate]="merchant_template">
+                <span class="tool-tip-full-cell-size merchant_template_data" [attr.data-merchantId]="dataItem.id">
+                  <label>{{ dataItem?.terminals?.length }}</label>
+                </span>
+              </span>
+            }
+            @if (dataItem?.terminals?.length <= 0) {
+              <span>
+                <span class="tool-tip-full-cell-size merchant_template_data">
+                  <label>0</label>
+                </span>
+              </span>
+            }
+          </ng-template>
+        </kendo-grid-column>
+        <ng-template kendoGridDetailTemplate let-dataItem>
+          <terminals [merchant_Id]="dataItem.id" (onChange)="refreshRecord(dataItem.id)"></terminals>
+        </ng-template>
+      </kendo-grid>
+    }
+  </div>
+</section>

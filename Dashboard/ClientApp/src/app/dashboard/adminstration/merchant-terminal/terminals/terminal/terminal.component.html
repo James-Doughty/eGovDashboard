@@ -1,0 +1,118 @@
+  <section class="dashboard-adminstration-merchant-terminal-merchant">
+    <div class="popup-container">
+      <div class="popup-content">
+        <div class="header">
+          <span class="h5">{{ action }} Terminal</span>
+        </div>
+        <form #terminalForm="ngForm" (ngSubmit)="onSaveClick()">
+          <div class="d-table">
+            <div class="d-table-row">
+              <span class="d-table-cell">Merchant Name:</span>
+              <span class="d-table-cell">
+                <merchants [merchantid]="merchant_Id" (merchantidEvent)="merchant_Id = $event"></merchants>
+              </span>
+            </div>
+            <div class="d-table-row">
+              <span class="d-table-cell">TID:@if (id) {
+                <span><input type="checkbox" name="regeneratetid" [checked]="updateTID" />Regenerate TID</span>
+              }</span>
+              <span class="d-table-cell">
+                <input type="text" [(ngModel)]="tid" placeholder="Auto generate" class="tid" name="tid" (blur)="checkForExistsingTid()" />
+              </span>
+            </div>
+            <div class="d-table-row">
+              <span class="d-table-cell">Terminal Name:</span>
+              <span class="d-table-cell">
+                <input type="text" [(ngModel)]="terminal_Name" class="terminal-name" required name="terminal_Name" />
+              </span>
+            </div>
+            <div class="d-table-row">
+              <span class="d-table-cell">Payment Type:</span>
+              <span class="d-table-cell">
+                <span class="d-flex">
+                  <span class="icon-container" (click)="lock_CC = !lock_CC">
+                    <label class="credit-card-generic"></label>
+                    <span [class.x-mark]="lock_CC" [class.check-mark]="!lock_CC"></span>
+                  </span>
+                  <span class="icon-container" (click)="lock_Ach = !lock_Ach">
+                    <label class="check-generic"></label>
+                    <span [class.x-mark]="lock_Ach" [class.check-mark]="!lock_Ach"></span>
+                  </span>
+                </span>
+              </span>
+            </div>
+            <div class="d-table-row">
+              <span class="d-table-cell">Deposit Type:</span>
+              <span class="d-table-cell">
+                <deposit-type [type]="deposit_Type" (typeEvent)="deposit_Type = $event"></deposit-type>
+              </span>
+            </div>
+            <div class="d-table-row">
+              <span class="d-table-cell">Account Type:</span>
+              <span class="d-table-cell">
+                <account-type [(type)]="account_Type_Id"></account-type>
+              </span>
+            </div>
+            <div class="d-table-row">
+              <span class="d-table-cell">Fund:</span>
+              <span class="d-table-cell">
+                <input type="text" [(ngModel)]="fund" name="fund" required maxlength="5" />
+              </span>
+            </div>
+            <div class="d-table-row">
+              <span class="d-table-cell">Org:</span>
+              <span class="d-table-cell">
+                <input type="text" [(ngModel)]="org" name="org" required maxlength="5" />
+              </span>
+            </div>
+            <div class="d-table-row">
+              <span class="d-table-cell">Activity:</span>
+              <span class="d-table-cell">
+                <input type="text" [(ngModel)]="activity" name="activity" required maxlength="4" />
+              </span>
+            </div>
+            <div class="d-table-row">
+              <span class="d-table-cell">Source:</span>
+              <span class="d-table-cell">
+                <input type="text" [(ngModel)]="source" name="source" required maxlength="4" />
+              </span>
+            </div>
+            <div class="d-table-row">
+              <span class="d-table-cell">Project:</span>
+              <span class="d-table-cell">
+                <input type="text" [(ngModel)]="project" name="project" required maxlength="6" />
+              </span>
+            </div>
+            <div class="d-table-row">
+              <span class="d-table-cell">Grant:</span>
+              <span class="d-table-cell">
+                <input type="text" [(ngModel)]="grant_Id" name="grant_Id" required maxlength="6" />
+              </span>
+            </div>
+            <div class="d-table-row">
+              <span class="d-table-cell">Serial:</span>
+              <span class="d-table-cell">
+                <input type="text" [(ngModel)]="serial" name="serial" required maxlength="3" />
+              </span>
+            </div>
+            <div class="d-table-row">
+              <span class="d-table-cell">Accounting Template:</span>
+              <span class="d-table-cell">
+                <input type="text" [(ngModel)]="accounting_Template" name="accounting_Template" />
+              </span>
+            </div>
+            <div class="d-table-row">
+              <span class="d-table-cell">Service Fee:</span>
+              <span class="d-table-cell">
+                <input type="checkbox" [checked]="service_Fee" name="service_Fee" />Service Fee
+              </span>
+            </div>
+          </div>
+          <div class="buttons d-flex justify-content-evenly">
+            <button class="save-merchant-button btn btn-success m-1" mat-button [disabled]="!terminalForm.valid">Save</button>
+            <button class="close-button btn btn-warning m-1" mat-button (click)="onCloseClick()">Close</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>

@@ -1,0 +1,85 @@
+<li class="dashboard-transactions-datefilter main-group">
+  <div class="btn-group btn-group-justified d-flex type">
+    <div class="btn-group w-50 floating-wrapper">
+      <label class="btn btn-default floating"
+             [class.dashboard-transactions-datefilter-active]="activeFilters.dateType === dateType.floating"
+             (click)="chageDateType(dateType.floating)">Floating Dates</label>
+    </div>
+    <div class="btn-group w-50 specific-wrapper">
+      <label class="btn btn-default specific"
+             [class.dashboard-transactions-datefilter-active]="activeFilters.dateType === dateType.specific"
+             (click)="chageDateType(dateType.specific)">Specific Dates</label>
+    </div>
+  </div>
+  @if (activeFilters.dateType === 'specific' && startDate && endDate) {
+  <ul class="specific d-flex dashboard-transactions-specific">
+    <li class="start-date">
+      <span class="start-date-wrapper">
+        <label class="start-date">Start Date:</label>
+        <kendo-dateinput placeholder="mm/dd/yyyy"
+                         (valueChange)="setStartDateInput($event)"
+                         (blur)="startDateChange()"
+                         [value]="startDate"
+                         class="start-date-input"
+                         [style.width.px]="100"></kendo-dateinput>
+      </span>
+      <ul class="start-date-calendar">
+        <kendo-calendar type="infinite" [disabledDates]="disabledDatesStart"
+                        #calendarStart
+                        (valueChange)="setStartDate($event)"
+                        [value]="startDate"></kendo-calendar>
+      </ul>
+    </li>
+    <li class="end-date">
+      <span class="end-date-wrapper">
+        <label class="end-date">End Date:</label>
+        <kendo-dateinput placeholder="mm/dd/yyyy"
+                         (valueChange)="setEndDateInput($event)"
+                         (blur)="endDateChange()"
+                         [value]="endDate"
+                         class="end-date-input"
+                         [style.width.px]="100"></kendo-dateinput>
+      </span>
+      <ul class="end-date-calendar">
+        <kendo-calendar type="infinite" [disabledDates]="disabledDatesEnd"
+                        #calendarEnd
+                        (valueChange)="setEndDate($event)"
+                        [value]="endDate"></kendo-calendar>
+      </ul>
+    </li>
+  </ul>
+  }
+  @if (activeFilters.dateType === 'floating') {
+  <ul class="floating">
+    <li class="floating-wrapper">
+      <div class="btn-group btn-group-justified floating-buttons">
+        <div class="btn-group current">
+          <label class="btn btn-default current-label"
+                 [class.active]="activeFilters.activeFiltersFloating.dateRange === 0"
+                 (click)="setDateRange(0)">Current Day</label>
+        </div>
+        <div class="btn-group previous">
+          <label class="btn btn-default previous-label"
+                 [class.active]="activeFilters.activeFiltersFloating.dateRange === -1"
+                 (click)="setDateRange(-1)">Previous Day</label>
+        </div>
+        <div class="btn-group last-seven">
+          <label class="btn btn-default last-seven-label"
+                 [class.active]="activeFilters.activeFiltersFloating.dateRange === -7"
+                 (click)="setDateRange(-7)">Last 7 Days</label>
+        </div>
+        <div class="btn-group last-thirty">
+          <label class="btn btn-default last-thirty-label"
+                 [class.active]="activeFilters.activeFiltersFloating.dateRange === -30"
+                 (click)="setDateRange(-30)">Last 30 Days</label>
+        </div>
+        <div class="btn-group last-ninety">
+          <label class="btn btn-default last-ninety-label"
+                 [class.active]="activeFilters.activeFiltersFloating.dateRange === -90"
+                 (click)="setDateRange(-90)">Last 90 Days</label>
+        </div>
+      </div>
+    </li>
+  </ul>
+  }
+</li>

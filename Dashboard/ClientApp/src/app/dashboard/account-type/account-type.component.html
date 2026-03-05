@@ -1,0 +1,18 @@
+<section class="dashboard-account-type">
+  @if(!isLoading)
+  {
+    <select class="styled-dropdown" [(ngModel)]="type" [required]="required">
+      <option value="" [disabled]="required">
+        @if(required)
+        {
+          Select an Account Type
+        }
+      </option>
+      @for (accountType of account_Types; track accountType) {
+      <option [value]="accountType.id">
+        {{ accountType.name }}
+      </option>
+      }
+    </select>
+  }
+</section>

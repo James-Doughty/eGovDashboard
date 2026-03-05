@@ -1,0 +1,71 @@
+<div class="dashboard-summary" >
+  <div>
+    <div class="d-flex justify-content-evenly">
+      <div class="card w-25 h-25 card-box-shadow">
+        <div class="card-body">
+          <div class="card-title h3">Processed today:</div>
+          <div class="card-body">
+            <table>
+              @for(brand of Processed_Today; track brand.description)
+              {
+              <tr>
+                <td class="mx-3">
+                  <span class="h5">{{brand.description}}</span>
+                </td>
+                <td class="mx-3 text-end">
+                  <span>{{brand.records | number}}</span>
+                </td>
+                <td class="mx-3 text-end">
+                  <span>{{brand.amount | currency}}</span>
+                </td>
+              </tr>
+              }
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card w-25 h-25 card-box-shadow">
+        <div class="card-body">
+          <div class="card-title h3 ">Processed yesterday:</div>
+          <div class="card-body">
+            <table>
+              @for(brand of Processed_Yesterday; track brand.description)
+              {
+              <tr>
+                <td class="mx-3">
+                  <span class="h5">{{brand.description}}</span>
+                </td>
+                <td class="mx-3 text-end">
+                  <span>{{brand.records | number}}</span>
+                </td>
+                <td class="mx-3 text-end">
+                  <span>{{brand.amount | currency}}</span>
+                </td>
+              </tr>
+              }
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex justify-content-evenly my-4">
+      <div class="card w-25 h-25 card-box-shadow">
+        <div class="card-body">
+          <div class="card-title h3">Processed this month:</div>
+          <div class="card-body">
+            <span>{{Processed_Month | currency}}</span>
+          </div>
+        </div>
+      </div>
+      <div class="card w-25 h-25 card-box-shadow">
+        <div class="card-body">
+          <div class="card-title h3">Processed this fiscal year:</div>
+          <div class="card-body">
+            <span>{{Processed_Year | currency}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

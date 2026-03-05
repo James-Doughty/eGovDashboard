@@ -1,0 +1,146 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <WarningLevel>0</WarningLevel>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <WarningLevel>0</WarningLevel>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="ACHValidation\**" />
+    <Compile Remove="Base\Application_Email\**" />
+    <Compile Remove="Base\Application_Email_Sent\**" />
+    <Compile Remove="Base\Application_Message\**" />
+    <Compile Remove="Base\Configuration\**" />
+    <Compile Remove="Base\Contact\**" />
+    <Compile Remove="Base\Dashboard\**" />
+    <Compile Remove="Base\GridTransaction\**" />
+    <Compile Remove="Base\Import\**" />
+    <Compile Remove="Base\Iotp_Trans_Id_Generation\**" />
+    <Compile Remove="Base\Password_Expiration\**" />
+    <Compile Remove="Base\Token\**" />
+    <Compile Remove="Base\User\**" />
+    <Compile Remove="Base\User_Login\**" />
+    <Compile Remove="Base\User_Merchant\**" />
+    <Compile Remove="Base\User_Password\**" />
+    <Compile Remove="Base\User_Password_Reset\**" />
+    <Compile Remove="Base\vwOasisQueue\**" />
+    <Compile Remove="Base\vwOasis\**" />
+    <Compile Remove="EmailGeneration\**" />
+    <Compile Remove="ExtendedOld\**" />
+    <Compile Remove="Extended\Configuration\**" />
+    <Compile Remove="Invoice_Generator\**" />
+    <Compile Remove="IotpProcessor\**" />
+    <Compile Remove="PaymentTransaction\**" />
+    <Compile Remove="Payment_Processor\**" />
+    <Compile Remove="TempHold\**" />
+    <Compile Remove="User_Payload\**" />
+    <EmbeddedResource Remove="ACHValidation\**" />
+    <EmbeddedResource Remove="Base\Application_Email\**" />
+    <EmbeddedResource Remove="Base\Application_Email_Sent\**" />
+    <EmbeddedResource Remove="Base\Application_Message\**" />
+    <EmbeddedResource Remove="Base\Configuration\**" />
+    <EmbeddedResource Remove="Base\Contact\**" />
+    <EmbeddedResource Remove="Base\Dashboard\**" />
+    <EmbeddedResource Remove="Base\GridTransaction\**" />
+    <EmbeddedResource Remove="Base\Import\**" />
+    <EmbeddedResource Remove="Base\Iotp_Trans_Id_Generation\**" />
+    <EmbeddedResource Remove="Base\Password_Expiration\**" />
+    <EmbeddedResource Remove="Base\Token\**" />
+    <EmbeddedResource Remove="Base\User\**" />
+    <EmbeddedResource Remove="Base\User_Login\**" />
+    <EmbeddedResource Remove="Base\User_Merchant\**" />
+    <EmbeddedResource Remove="Base\User_Password\**" />
+    <EmbeddedResource Remove="Base\User_Password_Reset\**" />
+    <EmbeddedResource Remove="Base\vwOasisQueue\**" />
+    <EmbeddedResource Remove="Base\vwOasis\**" />
+    <EmbeddedResource Remove="EmailGeneration\**" />
+    <EmbeddedResource Remove="ExtendedOld\**" />
+    <EmbeddedResource Remove="Extended\Configuration\**" />
+    <EmbeddedResource Remove="Invoice_Generator\**" />
+    <EmbeddedResource Remove="IotpProcessor\**" />
+    <EmbeddedResource Remove="PaymentTransaction\**" />
+    <EmbeddedResource Remove="Payment_Processor\**" />
+    <EmbeddedResource Remove="TempHold\**" />
+    <EmbeddedResource Remove="User_Payload\**" />
+    <None Remove="ACHValidation\**" />
+    <None Remove="Base\Application_Email\**" />
+    <None Remove="Base\Application_Email_Sent\**" />
+    <None Remove="Base\Application_Message\**" />
+    <None Remove="Base\Configuration\**" />
+    <None Remove="Base\Contact\**" />
+    <None Remove="Base\Dashboard\**" />
+    <None Remove="Base\GridTransaction\**" />
+    <None Remove="Base\Import\**" />
+    <None Remove="Base\Iotp_Trans_Id_Generation\**" />
+    <None Remove="Base\Password_Expiration\**" />
+    <None Remove="Base\Token\**" />
+    <None Remove="Base\User\**" />
+    <None Remove="Base\User_Login\**" />
+    <None Remove="Base\User_Merchant\**" />
+    <None Remove="Base\User_Password\**" />
+    <None Remove="Base\User_Password_Reset\**" />
+    <None Remove="Base\vwOasisQueue\**" />
+    <None Remove="Base\vwOasis\**" />
+    <None Remove="EmailGeneration\**" />
+    <None Remove="ExtendedOld\**" />
+    <None Remove="Extended\Configuration\**" />
+    <None Remove="Invoice_Generator\**" />
+    <None Remove="IotpProcessor\**" />
+    <None Remove="PaymentTransaction\**" />
+    <None Remove="Payment_Processor\**" />
+    <None Remove="TempHold\**" />
+    <None Remove="User_Payload\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="AzureTest.cs" />
+    <Compile Remove="FormsTest.cs" />
+    <Compile Remove="GoogleTest.cs" />
+    <Compile Remove="JwtHandlerTests.cs" />
+    <Compile Remove="LoggingTests.cs" />
+    <Compile Remove="Login.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="User_Payload\User_PayloadTests.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Azure.Core" Version="1.50.0" />
+    <PackageReference Include="Azure.Identity" Version="1.17.1" />
+    <PackageReference Include="MediatR" Version="14.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Http" Version="2.3.9" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.2" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
+    <PackageReference Include="Moq" Version="4.20.72" />
+    <PackageReference Include="NSubstitute" Version="5.3.0" />
+    <PackageReference Include="NUnit" Version="4.4.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.1.0" />
+    <PackageReference Include="NUnit.Analyzers" Version="4.11.2">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="coverlet.collector" Version="6.0.4">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BusinessObjectLayer\BusinessObjectLayer.csproj" />
+    <ProjectReference Include="..\HttpClient\HttpClient.csproj" />
+  </ItemGroup>
+
+</Project>

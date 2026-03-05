@@ -1,0 +1,41 @@
+namespace Model
+{
+	public enum Application_MessageList
+	{
+		Login_Screen___User_Does_Not_Exists = 1,
+		Login_Screen___Invalid_Password = 2,
+		Login_Screen___Account_Not_Verified = 3,
+		Login_Screen___Account_Locked = 4,
+		Login_Screen___Account_Locked_Next_Attempt = 5,
+		Login_Screen___Invalid_Token = 6,
+		Login_Screen___Inactive = 7,
+		Login_Screen___Disabled = 8,
+		Login_Screen___Deleted = 9,
+		Login_Screen___Generic = 10,
+		Login_Screen___Pending = 11,
+		Forgot_Password___Account_Disabled = 100,
+		Forgot_Password___Account_Locked_Out = 101,
+		Forgot_Password___Account_Pending = 102,
+		Forgot_Password___Email_Sent = 103,
+		Forgot_Password___Google_Account = 104,
+		Forgot_Password___Inactive = 105,
+		Forgot_Password___Microsoft_Account = 106,
+		Forgot_Password___Not_Account_Found = 107,
+		Forgot_User_Name___Email_Sent = 108,
+		Forgot_User_Name___Google_Account = 109,
+		Forgot_User_Name___Microsoft_Account = 110,
+		Forgot_User_Name___Not_Account_Found = 120,
+		Password_Reset___Invalid_Token = 200,
+		Password_Reset___Failure = 201,
+		Password_Reset___Success = 202,
+		Password_Reset___Invalid_User_Status = 203,
+		Password_Reset___Pending = 204,
+		Password_Reset___Invalidate = 205,
+		Password_Reset___Invalidate_Failed = 206,
+		New_User___Invalid_Token = 301,
+		New_User___Generic = 302,
+		New_User___Save = 303,
+		Sign_Up___Account_Created = 304,
+		Sign_Up___Account_Exists = 305
+	}
+}

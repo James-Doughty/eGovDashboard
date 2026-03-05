@@ -1,0 +1,3 @@
+<select [(ngModel)]="selectedMonth" (ngModelChange)="onMonthChange()">
+  <option *ngFor="let month of months" [value]="month.value">{{ month.name }}</option>
+</select>

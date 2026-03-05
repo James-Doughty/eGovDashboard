@@ -1,0 +1,37 @@
+<section class="dashboard-transactions-transactions-details-tooltip-customer">
+  @if (customer!.company) {
+    <div class="company">{{ customer!.company }}</div>
+  }
+  @if ((customer!.first_Name || customer!.last_Name)) {
+    <div class="name">
+      <label class="first_Name">{{ customer!.first_Name }}</label>
+      <label class="last_Name">{{ customer!.last_Name }}</label>
+    </div>
+  }
+  <div class="address">
+    @if (customer!.address_1) {
+      <div class="address_1"><label>{{ customer!.address_1 }}</label></div>
+    }
+    @if (customer!.address_2) {
+      <div class="address_2"><label>{{ customer!.address_2 }}</label></div>
+    }
+    @if (customer!.address_3) {
+      <div class="address_3"><label>{{ customer!.address_3 }}</label></div>
+    }
+  </div>
+  <div class="city-state-zip">
+    @if (customer!.city) {
+      <label class="city">{{ customer!.city }},</label>
+    }
+    @if (customer!.state) {
+      <label class="state">{{ customer!.state }}</label>
+    }
+    @if (customer!.zip) {
+      <label class="zip">{{ customer!.zip }}</label>
+    }
+  </div>
+  <div class="email-phone pt-2">
+    <div class="email"><label>{{ customer?.email }}</label></div>
+    <div class="phone"><label>{{ customer?.phone | phoneNumber }}</label></div>
+  </div>
+</section>

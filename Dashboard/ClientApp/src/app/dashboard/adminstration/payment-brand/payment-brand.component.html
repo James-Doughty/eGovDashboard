@@ -1,0 +1,25 @@
+@if (!this.isLoading) {
+  <div>
+    <i class="fa fa-solid fa-plus" (click)="showAddBrand()"></i><span>Add Payment Brand</span>
+    <kendo-grid [data]="grid" [loading]="isLoading">
+      <!-- Specify columns in the HTML -->
+      <kendo-grid-column field="description" title="Description"></kendo-grid-column>
+      <kendo-grid-column field="deposit_Location" title="Deposit Location"></kendo-grid-column>
+      <kendo-grid-column field="ticket_Number" title="Ticket Number"></kendo-grid-column>
+      <kendo-grid-column field="discount_Fee" title="Discount Fee"></kendo-grid-column>
+      <kendo-grid-column field="is_Credit_Card" title="Is Credit Card">
+        <ng-template kendoGridCellTemplate let-dataItem>
+          {{ dataItem.is_Credit_Card ? 'Yes' : 'No' }}
+        </ng-template>
+      </kendo-grid-column>
+      <!-- Add a column for the "Edit" button -->
+      <kendo-grid-column>
+        <ng-template kendoGridCellTemplate let-dataItem>
+          <button class="btn btn-success" kendoButton (click)="showEditBrand(dataItem)">
+            Edit
+          </button>
+        </ng-template>
+      </kendo-grid-column>
+    </kendo-grid>
+  </div>
+}

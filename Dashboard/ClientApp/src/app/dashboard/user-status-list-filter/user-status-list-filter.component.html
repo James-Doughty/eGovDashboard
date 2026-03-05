@@ -1,0 +1,10 @@
+<section class="dashboard-adminstration-user-status-list-filter">
+  <select class="styled-dropdown" [(ngModel)]="selectedUser_StatusId">
+    <option value="-1">-All-</option>
+    @for (user_status of user_statuses; track user_status) {
+      <option [value]="user_status.id">
+        {{ user_status.status }}
+      </option>
+    }
+  </select>
+</section>

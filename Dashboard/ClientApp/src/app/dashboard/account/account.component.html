@@ -1,0 +1,134 @@
+<section class="dashboard-account">
+  @if (!isLoading) {
+  <form #userForm="ngForm">
+    <div class="container py-5 h-100">
+      <div class="row d-flex justify-content-center align-items-center h-100">
+        <div class="">
+          <div class="card">
+            <div class="card-body p-5 text-center">
+              <div class="h3">User Information</div>
+              <div class="text-start d-flex">
+                <span class="label">First Name:</span>
+                <span class="">
+                  <input type="text" [(ngModel)]="firstName" name="firstName" required />
+                </span>
+              </div>
+              <div class="text-start d-flex">
+                <span class="label">Last Name:</span>
+                <span class="">
+                  <input type="text" [(ngModel)]="lastName" name="lastName" required />
+                </span>
+              </div>
+              <div class="text-start d-flex">
+                <span class="label">Phone:</span>
+                <span class="">
+                  <kendo-maskedtextbox [mask]="'(000) 000-0000 0000'" [maskValidation]="false" [(ngModel)]="phone" name="phone"></kendo-maskedtextbox>
+                </span>
+              </div>
+              <div class="text-start d-flex">
+                <span class="label">Email:</span>
+                <span class="">
+                  <input type="email" [(ngModel)]="email" #email_form="ngModel" name="email" required pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}" />
+                  @if (email_form.invalid && (email_form.dirty || email_form.touched)) {
+                  <span>
+                    @if (email_form.errors?.pattern) {
+                    <span>Invalid email format.</span>
+                    }
+                  </span>
+                  }
+                </span>
+              </div>
+              <div class="text-start d-flex">
+                <span class="label">Contact Type:</span>
+                <span class="">
+                  <contact-type [type]="contactTypeId" [readonly]="true" required></contact-type>
+                </span>
+              </div>
+              <div class="text-start d-flex">
+                <span class="label">Role:</span>
+                <span class="">
+                  <role [id]="roleId" [readonly]="true" required></role>
+                </span>
+              </div>
+              <div class="text-start d-flex">
+                <span class="label">Access:</span>
+                <span class="w-100">
+                  <kendo-dropdowntree kendoDropDownTreeExpandable
+                                      [kendoDropDownTreeHierarchyBinding]="userMerchants"
+                                      textField="text"
+                                      valueField="id"
+                                      [popupSettings]="{ width: 'auto' }"
+                                      childrenField="terminals">
+                    <ng-template kendoDropDownTreeNodeTemplate
+                                 let-dataItem
+                                 let-index="index">
+                      {{ dataItem.merchant_Name }}{{ dataItem.terminal_Name }}
+                    </ng-template>
+                    <ng-template kendoDropDownTreeValueTemplate let-dataItem>
+                      <span class="template">View Access</span>
+                    </ng-template>
+                  </kendo-dropdowntree>
+                </span>
+              </div>
+              <div class=" h3">Authentication</div>
+              <div class=" h6">Forms</div>
+              <mat-checkbox [checked]="false"
+                            (click)="openPasswordChangePopup()"
+                            [(ngModel)]="passwordChanged"
+                            name="passwordChanged_"
+                            id="passwordChanged_">Change Password</mat-checkbox>
+              <div class="text-start d-flex">
+                <span class="label">User Name:</span>
+                <span class="">
+                  <input type="text" [(ngModel)]="userName" name="userName"
+                         (blur)="clearPasswordsOnBlankUsername()" />
+                </span>
+              </div>
+              <div class="text-start d-flex">
+                <span class="label">Two Factor Authentication:</span>
+                <span class="">
+                  <input type="text" [(ngModel)]="two_factor_authentication" name="two_factor_authentication" />
+                  <span class="d-block">(Email or Phone Number)</span>
+                </span>
+              </div>
+              <div class="mt-4 pt-1 d-flex external-providers align-items-center">
+                <div class="position-relative">
+                  @if (isMicrosoftLinked) {
+                  <button class="unlink-microsoft" (click)="unlinkMicrosoftAccount()">Unlink Account</button>
+                  }
+                  <button class="signin-button btn btn-primary mb-2 loginBtn" (click)="loginWithMicrosoft()">
+                    <span class="logo">
+                      <span class="logo-row">
+                        <span class="red"></span>
+                        <span class="green"></span>
+                      </span>
+                      <span class="logo-row">
+                        <span class="blue"></span>
+                        <span class="yellow"></span>
+                      </span>
+                    </span>
+                    Sign In with Microsoft
+                  </button>
+                </div>
+                <button class="google-loginBtn-wrapper">
+                  @if (isGoogleLinked) {
+                  <span class="unlink-google" (click)="unlinkGoogleAccount()">Unlink Account</span>
+                  }
+                  <google-sign-in (credentialResponse)="loginWithGoogle($event)"></google-sign-in>
+                </button>
+              </div>
+              <div class="buttons d-flex justify-content-evenly mt-3">
+                <button class="save-merchant-button btn btn-success m-1" mat-button (click)="onSaveClick()"
+                        [disabled]="!saveEnabled(userForm)">
+                  Save
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+  }
+</section>
+<span id="google-loginBtn" #googleloginBtn class="loginBtn"></span>

@@ -1,0 +1,58 @@
+<section class="dashboard-transactions-transactions-details-tooltip-payment">
+  @if (transaction?.iotp_Transaction_Detail_Card) {
+    <div class="credit-card">
+      <div>
+        <label class="cardholder-label">Card Holder:</label>
+        <label class="cardholder">{{cardHolder}}</label>
+      </div>
+      <div>
+        <label class="cardnumber-label">Card Number:</label>
+        <label class="cardnumber">{{cardNumber}}</label>
+      </div>
+      <div>
+        <label class="expiration-label">Expiration:</label>
+        <label class="expiration">{{cardExpiration | date: 'M/yy' }}</label>
+      </div>
+      <div>
+        <label class="expiration-label">Brand:</label>
+        <label class="expiration">{{brand}}</label>
+      </div>
+      <div>
+        <label class="processref-label">Processor Ref:</label>
+        <label class="processref">{{cardProcessReference }}</label>
+      </div>
+      <div>
+        <label class="authorization-label">Authorization:</label>
+        <label class="authorization">{{cardAuthorizationCode }}</label>
+      </div>
+    </div>
+  }
+  @if (transaction?.iotp_Transaction_Detail_Ach) {
+    <div class="ach">
+      @if (achParticipant_Id) {
+        <div>
+          <label class="participantid-label">Participant Id:</label>
+          <label class="participantid">{{achParticipant_Id}}</label>
+        </div>
+      }
+      @if (achHeader) {
+        <div>
+          <label class="header-label">Header:</label>
+          <label class="header">{{achHeader}}</label>
+        </div>
+      }
+      @if (achAccount) {
+        <div>
+          <label class="account-label">Account:</label>
+          <label class="account">{{achAccount}}</label>
+        </div>
+      }
+      @if (achRouting) {
+        <div>
+          <label class="routing-label">Routing:</label>
+          <label class="routing">{{achRouting}}</label>
+        </div>
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,12 @@
+.merchant-grid {
+  height: 70vh;
+  overflow: scroll;
+}
+
+.check-box-overlay
+{
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  z-index: 90; 
+}

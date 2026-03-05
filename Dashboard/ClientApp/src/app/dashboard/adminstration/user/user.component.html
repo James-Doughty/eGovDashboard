@@ -1,0 +1,122 @@
+<section class="dashboard-adminstration-user">
+  <div [ngClass]="{'spinner':  isLoading}"></div>
+  <div class="popup-container" [ngClass]="{'d-none':  isLoading}" >
+    <div class="popup-content">
+      <div class="header">
+        <span class="h5">{{ action }} User</span>
+      </div>
+      <form #userForm="ngForm">
+        <div class="d-table">
+          <div class="d-table-row">
+            <span class="d-table-cell">User Name:</span>
+            <span class="d-table-cell">
+              <input type="text" [(ngModel)]="userName" name="userName" required />
+            </span>
+          </div>
+          <div class="d-table-row">
+            <span class="d-table-cell">First Name:</span>
+            <span class="d-table-cell">
+              <input type="text" [(ngModel)]="firstName" name="firstName" required />
+            </span>
+          </div>
+          <div class="d-table-row">
+            <span class="d-table-cell">Last Name:</span>
+            <span class="d-table-cell">
+              <input type="text" [(ngModel)]="lastName" name="lastName" required />
+            </span>
+          </div>
+          <div class="d-table-row">
+            <span class="d-table-cell">Phone:</span>
+            <span class="d-table-cell">
+              <kendo-maskedtextbox [mask]="'(000) 000-0000 0000'" [maskValidation]="false" [(ngModel)]="phone" name="phone"></kendo-maskedtextbox>
+            </span>
+          </div>
+          <div class="d-table-row">
+            <span class="d-table-cell">Email:</span>
+            <span class="d-table-cell">
+              <input type="email" [(ngModel)]="email" name="email" required pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}" />
+              @if(userForm.controls.email)
+              {
+              @if (userForm.controls.email.invalid && (userForm.controls.email.dirty || userForm.controls.email.touched)) {
+              <span>
+                @if (userForm.controls.email.errors?.pattern) {
+                <span>Invalid email format.</span>
+                }
+              </span>
+              }
+              }
+            </span>
+          </div>
+          <div class="d-table-row">
+            <span class="d-table-cell">Contact Type:</span>
+            <span class="d-table-cell">
+              <contact-type [type]="contactTypeId" (typeEvent)="contactTypeId = $event"
+                            [isLoading]="isLoadingContact"
+                            (isLoadingChange)="isLoadingContact = $event"
+                            required></contact-type>
+            </span>
+          </div>
+          <div class="d-table-row">
+            <span class="d-table-cell">Role:</span>
+            <span class="d-table-cell">
+              <role [(id)]="roleId" required [(isLoading)]="isLoadingRole"></role>
+            </span>
+          </div>
+          @if (id) {
+          <div class="d-table-row">
+            <span class="d-table-cell">User Status:</span>
+            <span class="d-table-cell">
+              <user-status [id]="userStatusId" (idEvent)="userStatusId = $event" [(isLoading)]="isLoadingStatus" required></user-status>
+            </span>
+          </div>
+          }
+          <div class="d-table-row">
+            <span class="d-table-cell">Access:</span>
+            <span class="d-table-cell">
+              <kendo-dropdowntree kendoDropDownTreeExpandable
+                                  #dropdowntree
+                                  [kendoDropDownTreeHierarchyBinding]="userMerchantsSorted"
+                                  textField="text"
+                                  valueField="id"
+                                  [popupSettings]="{ width: 'auto', popupClass: 'user-component-access' }"
+                                  (close)="$event.preventDefault()"
+                                  (open)="$event.preventDefault()"
+                                  (click)="toggleTree()"
+                                  class="user-component-access"
+                                  childrenField="terminals">
+                <ng-template kendoDropDownTreeNodeTemplate
+                             let-dataItem
+                             let-index="index">
+                  <span>
+                    <span (click)="dropdowntree.selectedKeys = []">{{ dataItem?.merchant_Name }}{{ dataItem?.terminal_Name }}</span>
+                    @if (dataItem?.merchant_Level_Access) {
+                    <span>(Merchant Level Access)</span>
+                    }
+                  </span>
+                </ng-template>
+                <ng-template kendoDropDownTreeHeaderTemplate>
+                  <span (click)="changeAccess()" class="btn btn-link">Add/Remove</span>
+                </ng-template>
+                <ng-template kendoDropDownTreeValueTemplate let-dataItem>
+                  <span class="template">View Access</span>
+                </ng-template>
+              </kendo-dropdowntree>
+
+            </span>
+          </div>
+        </div>
+        @if (errorMessage) {
+        <div>{{errorMessage}}</div>
+        }
+        <div class="buttons d-flex justify-content-evenly">
+          <button class="save-merchant-button btn btn-success m-1" mat-button (click)="onSaveClick()"
+                  [disabled]="!userForm.valid || contactTypeId === null || contactTypeId === undefined || roleId === null || roleId === undefined
+                  || processing">
+            Save
+          </button>
+          <button class="close-button btn btn-warning m-1" mat-button (click)="onCloseClick()" [disabled]="processing">Close</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

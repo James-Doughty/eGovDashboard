@@ -1,0 +1,44 @@
+<div class="h5">View Invoice</div>
+<section class="invoice d-flex">
+  <div class="d-flex flex-column">
+    <div class="d-flex">
+      <div>
+        <mat-form-field>
+          <mat-label>Month</mat-label>
+          <mat-select [(ngModel)]="selectedMonth">
+            @for (month of months;track month.value) {
+            <mat-option [value]="month.value">
+              {{ month.name }}
+            </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="px-2">
+        <mat-form-field>
+          <mat-label>Year</mat-label>
+          <mat-select [(ngModel)]="selectedYear">
+            @for (year of years;track year) {
+            <mat-option [value]="year">
+              {{ year }}
+            </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+    <div>
+      <ul class="text-nowrap">
+        @for(invoice of invoices; track invoice.id) {
+        <li class="link-primary text-decoration-underline" (click)="selectInvoice(invoice.id)">
+          <span>{{invoice.invoice_Number}}</span><span>&nbsp;-&nbsp;</span>
+          <span>{{invoice.name}}</span>
+        </li>
+        }
+      </ul>
+    </div>
+  </div>
+  <div class="invoice-details">
+    <invoice-details [Invoice_Id]="selectedInvoice"></invoice-details>
+  </div>
+</section>

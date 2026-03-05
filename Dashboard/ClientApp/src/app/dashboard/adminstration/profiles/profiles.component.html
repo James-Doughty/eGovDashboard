@@ -1,0 +1,76 @@
+@if (!initLoading) {
+<i class="fa fa-solid fa-plus" (click)="showAddProfile()"></i>
+<kendo-grid [data]="data">
+  <kendo-grid-column field="number" title="Card">
+    <ng-template kendoGridCellTemplate let-dataItem>
+      <div class="d-flex ">
+        <div>
+          <div>{{dataItem.number}}</div>
+        </div>
+        <div class="edit-icon" (click)="showEditProfile(dataItem?.profileId)"></div>
+        @if(dataItem?.default_Account)
+        {
+        <mat-icon class="material-symbols-outlined default_Account">
+          check_circle
+        </mat-icon>
+        }
+      </div>
+    </ng-template>
+  </kendo-grid-column>
+  <kendo-grid-column field="profileId" title="Profile">
+    <ng-template kendoGridHeaderTemplate
+                 let-column
+                 let-columnIndex="columnIndex">
+      <div>
+        <div>Profile</div>
+        <div>
+          <input type="text" name="profileId" [(ngModel)]="profileId" />
+        </div>
+      </div>
+    </ng-template>
+    <ng-template kendoGridCellTemplate let-dataItem>
+      <span>{{dataItem.profileId}}</span>
+    </ng-template>
+  </kendo-grid-column>
+  <kendo-grid-column field="first_Name" title="First">
+    <ng-template kendoGridHeaderTemplate
+                 let-column
+                 let-columnIndex="columnIndex">
+      <div>
+        <div>First</div>
+        <div>
+          <input type="text" name="firstName" [(ngModel)]="firstName" />
+        </div>
+      </div>
+    </ng-template>
+    <ng-template kendoGridCellTemplate let-dataItem>
+      <span>{{dataItem.customer?.first_Name}}</span>
+    </ng-template>
+  </kendo-grid-column>
+  <kendo-grid-column field="last_Name" title="Last">
+    <ng-template kendoGridHeaderTemplate
+                 let-column
+                 let-columnIndex="columnIndex">
+      <div>
+        <div>Last</div>
+        <div>
+          <input type="text" name="lastName" [(ngModel)]="lastName" />
+        </div>
+      </div>
+    </ng-template>
+    <ng-template kendoGridCellTemplate let-dataItem>
+      <span>{{dataItem.customer?.last_Name}}</span>
+    </ng-template>
+  </kendo-grid-column>
+  <kendo-grid-column title="Email">
+    <ng-template kendoGridCellTemplate let-dataItem>
+      <span>{{dataItem.customer?.email}}</span>
+    </ng-template>
+  </kendo-grid-column>
+  <kendo-grid-column title="Phone">
+    <ng-template kendoGridCellTemplate let-dataItem>
+      <span>{{dataItem.customer?.phone}}</span>
+    </ng-template>
+  </kendo-grid-column>
+</kendo-grid>
+}

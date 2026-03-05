@@ -1,0 +1,1361 @@
+﻿.hyperlink:disabled {
+    cursor:initial !important;
+}
+
+.hyperlink {
+    cursor: pointer;
+    color: #deb887;
+    background: none !important;
+    border: none;
+    padding: 0 !important;
+    /*optional*/
+    font-family: arial, sans-serif;
+    /*input has OS specific font-family*/
+    text-decoration: underline;
+}
+
+button[disabled]:not(.hyperlink) {
+    background-color: #808080;
+    color: #ccc;
+}
+
+
+.system-logo {
+    min-height: 80px;
+    background-image: url(../images/logo.png);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    /*border-radius: 5px 5px 0 0;*/
+}
+
+.system-logo-wrapper {
+    width: 100%;
+    background: rgb(33,37,41);
+    background: linear-gradient(90deg, rgba(33,37,41,1) 0%, rgba(255,255,255,1) 10%, rgba(255,255,255,1) 90%, rgba(33,37,41,1) 100%);
+    border-radius: 5px 5px 0 0;
+}
+
+/* Login */
+section.login {
+    min-height: 100%;
+}
+
+section.login.gradient-custom {
+    /* fallback for old browsers */
+    background: #6a11cb;
+    /* Chrome 10-25, Safari 5.1-6 */
+    background: -webkit-linear-gradient(to right, rgba(106, 17, 203, 1), rgba(37, 117, 252, 1));
+    /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    background: linear-gradient(to right, rgba(106, 17, 203, 1), rgba(37, 117, 252, 1))
+}
+
+section.login .login-card {
+    min-width: 400px;
+}
+
+/* External Provider */
+.external-providers {
+    height: 90px;
+    flex-direction: column;
+}
+
+    .external-providers .google-loginBtn-wrapper {
+        background-color: transparent;
+        border: none;
+    }
+
+    .external-providers .signin-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        color: #000;
+        white-space: nowrap;
+    }
+
+    .external-providers .signin-button .logo {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        margin-right: 8px;
+    }
+
+    .external-providers .signin-button .logo .logo-row {
+        display: flex;
+    }
+
+    .external-providers .signin-button .logo .logo-row span {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+    }
+
+    .external-providers .signin-button .logo .logo-row .red {
+        background-color: #f25022;
+    }
+
+    .external-providers .signin-button .logo .logo-row .green {
+        background-color: #7fba00;
+    }
+
+    .external-providers .signin-button .logo .logo-row .blue {
+        background-color: #00a4ef;
+    }
+
+    .external-providers .signin-button .logo .logo-row .yellow {
+        background-color: #ffb900;
+    }
+
+
+/* Forgot Account */
+section.login-forgotaccount .password__reset_wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+section.login-forgotaccount .password__reset {
+    background: #fff;
+    font-size: 14px;
+    margin-top: 30px;
+    padding: 16px 20px;
+    border-radius: 26px;
+    border: 1px solid #D4D3E8;
+    text-transform: uppercase;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    width: 200px;
+    color: #4C489D;
+    box-shadow: 0px 2px 2px #5C5696;
+    cursor: pointer;
+    transition: .2s;
+    justify-content: center;
+}
+
+    section.login-forgotaccount .password__reset:active,
+    section.login-forgotaccount .password__reset:focus,
+    section.login-forgotaccount .password__reset:hover {
+        border-color: #6A679E;
+        outline: none;
+    }
+
+.gradient-custom {
+    /* fallback for old browsers */
+    background: #6a11cb;
+    /* Chrome 10-25, Safari 5.1-6 */
+    background: -webkit-linear-gradient(to right, rgba(106, 17, 203, 1), rgba(37, 117, 252, 1));
+    /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    background: linear-gradient(to right, rgba(106, 17, 203, 1), rgba(37, 117, 252, 1))
+}
+
+/* Dash board Summary*/
+.dashboard-summary .card-box-shadow {
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px, rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;
+}
+
+/*Transaction Details*/
+
+.transactions-details .totalAmount {
+    margin-left: 30px
+}
+
+.transactions-details .totalCount {
+    margin-left: 10px
+}
+
+.transactions-details .grid-viewport {
+    height: 100vh;
+    width: 100%;
+}
+
+.transactions-details .grid-item {
+    height: 20px;
+    width: 100%;
+}
+
+.transactions-details .main-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.transactions-details .search {
+    padding-right: 20px;
+    display: flex;
+    color: black;
+}
+
+.transactions-details .search-input {
+    padding-right: 30px; /* Adjust the value based on your icon size and spacing */
+    width: 200px; /* Set the width of the search box as per your requirement */
+}
+
+.transactions-details .search-icon {
+    position: absolute;
+    top: 50%;
+    right: 10px; /* Adjust the value based on your desired icon position */
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.transactions-details .search-box {
+    position: relative;
+    display: inline-block;
+}
+
+
+
+
+/* transaction details */
+
+/*
+    Location Filter
+
+*/
+.dashboard-transactions-locationfilter .list-terminals-wrapper {
+    margin-left: 20px;
+}
+/*
+    Dashboard Transactions Amount Filter
+
+*/
+.dashboard-transactions-amountfilter .min,
+.dashboard-transactions-amountfilter .max {
+    width: 100px;
+}
+
+.dashboard-transactions-amountfilter .min-label,
+.dashboard-transactions-amountfilter .max-label,
+.dashboard-transactions-amountfilter .clear-label {
+    font-weight: 600;
+    margin-right: 10px;
+}
+
+/*
+    Date Filter
+*/
+.btn.dashboard-transactions-datefilter-active {
+    background-color: lightgrey;
+    border: inset;
+}
+
+.dashboard-transactions-datefilter .main-group {
+    width: 720px;
+}
+
+/*
+    Tool tip customer
+*/
+.dashboard-transactions-transactions-details-tooltip-customer .first_Name,
+.dashboard-transactions-transactions-details-tooltip-customer .email,
+.dashboard-transactions-transactions-details-tooltip-customer .city,
+.dashboard-transactions-transactions-details-tooltip-customer .state {
+    margin-right: 5px;
+}
+
+/*
+    Transaction Details
+*/
+.dashboard-transactions-transaction.wrapper {
+    display: flex;
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+    padding-bottom: 100px;
+}
+
+.dashboard-transactions-transaction .payment-routing-number-icon {
+    background-image: url(../images/routing-number.png);
+    width: 10px;
+    height: 10px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    display: inline-block;
+}
+
+
+.dashboard-transactions-transaction .comment {
+    background-color: bisque;
+    border-radius: 5px;
+    padding: 5px;
+    margin-bottom: 10px;
+    max-width: 800px;
+}
+
+.dashboard-transactions-transaction .profile-id {
+    text-decoration: underline;
+    text-decoration-color: rgba(13, 110, 253, 1) !important;
+}
+
+.dashboard-transactions-transaction .payment-ach {
+    display: flex;
+    justify-content: space-between;
+}
+
+.dashboard-transactions-transaction .ach {
+    display: flex;
+    flex-flow: column;
+    margin-right: 50px;
+}
+
+.dashboard-transactions-transaction .payment-routing-line {
+    margin-right: 10px;
+}
+
+/* Define styles for the ACH check container */
+.dashboard-transactions-transaction .ach-check {
+    background-color: #fff;
+    border: 1px double #000;
+    font-family: Arial, sans-serif;
+    padding: 10px;
+    background-color: #ebf2fa;
+    max-width: 500px;
+    min-width: 400px;
+}
+
+/* ACH check logo */
+.dashboard-transactions-transaction .ach-check-logo {
+    background-size: cover;
+    margin-right: 10px;
+}
+
+
+/* ACH check header section */
+.dashboard-transactions-transaction .ach-check-header {
+    display: flex;
+    align-items: center;
+}
+
+/* Routing and account numbers */
+.dashboard-transactions-transaction .ach-check-routing,
+.dashboard-transactions-transaction .ach-check-account {
+    font-size: 14px;
+}
+
+/* ACH check details section */
+.dashboard-transactions-transaction .ach-check-details {
+    margin-top: 20px;
+}
+
+.dashboard-transactions-transaction .ach-check-amount {
+    font-size: 16px;
+    text-align: right;
+}
+
+.dashboard-transactions-transaction .ach-check-amount-text {
+    text-decoration: underline;
+}
+
+
+.dashboard-transactions-transaction .check-header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.dashboard-transactions-transaction .card-wrapper {
+    display: flex;
+    justify-content: center;
+    flex-flow: row;
+}
+
+.dashboard-transactions-transaction .city {
+    margin-right: 5px
+}
+
+.dashboard-transactions-transaction .state {
+    margin-right: 5px
+}
+
+.dashboard-transactions-transaction .card-display-processor-reference {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+}
+
+.dashboard-transactions-transaction {
+    display: flex;
+    justify-content: center;
+    flex-flow: column;
+    align-items: center;
+}
+
+    .dashboard-transactions-transaction .body {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .dashboard-transactions-transaction .customer-first-name {
+        margin-right: 5px;
+    }
+
+    .dashboard-transactions-transaction .wrapper {
+        display: flex;
+        justify-content: center;
+    }
+
+    .dashboard-transactions-transaction .card-details {
+        margin-right: 20vw;
+    }
+
+    .dashboard-transactions-transaction .transaction {
+        display: flex;
+    }
+
+    .dashboard-transactions-transaction .transaction-right {
+        width: 50%;
+    }
+
+    .dashboard-transactions-transaction .transaction-left {
+        width: 50%;
+    }
+
+    .dashboard-transactions-transaction .information-header-label
+    .dashboard-transactions-transaction .history-header-label,
+    .dashboard-transactions-transaction .comment-header-label,
+    .dashboard-transactions-transaction .transaction-history-header-label,
+    .dashboard-transactions-transaction .customer-information-header-label,
+    .dashboard-transactions-transaction .transaction-information-header-label,
+    .dashboard-transactions-transaction .process-details-header-label {
+        color: #a9a9a9;
+        font-size: 16px;
+    }
+
+    .dashboard-transactions-transaction .information-header,
+    .dashboard-transactions-transaction .comment-header,
+    .dashboard-transactions-transaction .history-header,
+    .dashboard-transactions-transaction .payment-split-header,
+    .dashboard-transactions-transaction .customer-information-header,
+    .dashboard-transactions-transaction .transaction-information-header,
+    .dashboard-transactions-transaction .process-details-header,
+    .dashboard-transactions-transaction .transaction-history-header {
+        border-bottom: 1px;
+        border-style: solid;
+        border-top: none;
+        border-left: none;
+        border-right: none;
+        width: 100%;
+        margin-top: 40px;
+        margin-bottom: 10px;
+        color: #a9a9a9;
+    }
+
+    .dashboard-transactions-transaction .history-group {
+        border-style: solid;
+        border-width: 1px;
+        border-color: #cbcaca;
+        border-radius: 5px;
+        background-color: #cbcaca;
+        margin-bottom: 5px;
+    }
+
+    .dashboard-transactions-transaction .history-group-header span {
+    }
+
+    .dashboard-transactions-transaction .history-group-header {
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .dashboard-transactions-transaction .history-group-capture-date-wrapper,
+    .dashboard-transactions-transaction .history-group-description-wrapper,
+    .dashboard-transactions-transaction .history-group-iotptransid-wrapper {
+        margin-right: 10px;
+    }
+
+    .dashboard-transactions-transaction .transaction-button-refund {
+        background-color: #fff8dc;
+    }
+
+    .dashboard-transactions-transaction .card-display-logo {
+        position: absolute;
+        right: 25px;
+        top: 10px;
+    }
+
+    .dashboard-transactions-transaction .left {
+        padding-right: 20px;
+    }
+
+    .dashboard-transactions-transaction .payment-split-amount {
+        text-align: right;
+    }
+
+    .dashboard-transactions-transaction .button-refund {
+        background-color: #b0c4de;
+    }
+
+        .dashboard-transactions-transaction .button-refund:hover {
+            background-color: #b0c4de;
+            border: 1px solid #172a43;
+        }
+
+        .dashboard-transactions-transaction .button-refund:active {
+            background-color: #b0c4de !important;
+            border: 1px solid #172a43 !important;
+        }
+
+    .dashboard-transactions-transaction .ach-ppd-logo {
+        background-image: url(../images/visa-card-logo.png);
+        width: 75px;
+        height: 60px;
+        background-size: contain;
+        background-repeat: no-repeat;
+    }
+
+    .dashboard-transactions-transaction .ach-web-logo {
+        background-image: url(../images/visa-card-logo.png);
+        width: 75px;
+        height: 60px;
+        background-size: contain;
+        background-repeat: no-repeat;
+    }
+
+    .dashboard-transactions-transaction .button-action {
+        background-color: #deb887;
+        margin-right: 10px;
+        color: #000000;
+    }
+
+        .dashboard-transactions-transaction .button-action:hover {
+            background-color: #f5c688;
+            border: 1px solid #172a43;
+            color: #000000;
+        }
+
+        .dashboard-transactions-transaction .button-action:active {
+            background-color: #f5c688 !important;
+            border: 1px solid #172a43 !important;
+            color: #000000;
+        }
+
+        .dashboard-transactions-transaction .button-action:disabled {
+            background-color: #715939 !important;
+            border: 1px solid #172a43 !important;
+            color: #000000;
+        }
+
+
+    .dashboard-transactions-transaction .comments-rows {
+        background-color: #afeeee;
+        max-width: 80vw;
+        margin-bottom: 5px;
+        border: solid 1px;
+        border-radius: 5px;
+        border-color: #218585;
+    }
+
+    .dashboard-transactions-transaction .comment-time-stamp-label {
+        margin-left: 10px;
+    }
+
+    .dashboard-transactions-transaction .action-buttons {
+        display: flex;
+        justify-content: center;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes spinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.spinner:before {
+    content: '';
+    box-sizing: border-box;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin-top: -10px;
+    margin-left: -10px;
+    border-radius: 50%;
+    border: 2px solid #ccc;
+    border-top-color: #000;
+    animation: spinner .6s linear infinite;
+}
+
+
+body {
+}
+
+.edit-icon {
+    background-image: url(../images/edit-icon-png-circle.png);
+    width: 15px;
+    height: 15px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    display: inline-flex;
+}
+
+ul,
+li {
+    list-style-type: none;
+    padding: 0;
+}
+
+/* Mat Dialog */
+.fullscreen-dialog {
+    max-width: 100vw;
+    width: 100vw;
+}
+
+/* Style for the input textboxes */
+input[type="text"], input[type="email"], input[type="password"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+    /* Add some interactivity when the input is focused */
+    input[type="text"]:focus {
+        border-color: #3498db;
+        box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3);
+    }
+
+/* Style for the submit button */
+input[type="submit"] {
+    padding: 10px 20px;
+    background-color: #3498db;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+    input[type="submit"]:hover {
+        background-color: #258cd1;
+    }
+
+select.ng-invalid {
+    -webkit-box-shadow: 0 0 6px 1px #fe0707 inset;
+    -moz-box-shadow: 0 0 6px 1px #fe0707 inset;
+    box-shadow: 0 0 6px 1px #fe0707 inset;
+}
+
+    select.ng-invalid:focus {
+        -webkit-box-shadow: none;
+        -moz-box-shadow: none;
+        box-shadow: none;
+    }
+/*
+input[type="text"].ng-invalid, input[type="email"].ng-invalid, input[type="password"].ng-invalid {
+    -webkit-box-shadow: 0 0 6px 1px #fe0707 inset;
+    -moz-box-shadow: 0 0 6px 1px #fe0707 inset;
+    box-shadow: 0 0 6px 1px #fe0707 inset;
+}
+
+    input[type="text"].ng-invalid:focus, input[type="email"].ng-invalid:focus, input[type="password"].ng-invalid:focus {
+        -webkit-box-shadow: none;
+        -moz-box-shadow: none;
+        box-shadow: none;
+    }
+    */
+.d-table-cell {
+    padding: 5px 0; /* Adds 10px spacing above and below */
+}
+
+/* Basic styling for the dropdown */
+select {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+    /* Styling the dropdown arrow icon */
+    select::after {
+        content: '\25BE'; /* Unicode for a downward-pointing triangle */
+        position: absolute;
+        top: 50%;
+        right: 10px;
+        transform: translateY(-50%);
+        font-size: 20px;
+        pointer-events: none; /* Ensure the arrow doesn't interfere with clicking options */
+    }
+
+    /* Style for dropdown options */
+    select option {
+        padding: 10px;
+        font-size: 16px;
+        background-color: #fff;
+    }
+
+
+/* Login */
+
+.loginBtn {
+    height: 44px;
+    width: 200px;
+    text-align: left;
+}
+
+.login__submit_wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.login__submit {
+    background: #fff;
+    font-size: 14px;
+    margin-top: 30px;
+    padding: 16px 20px;
+    border-radius: 26px;
+    border: 1px solid #D4D3E8;
+    text-transform: uppercase;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    width: 200px;
+    color: #4C489D;
+    box-shadow: 0px 2px 2px #5C5696;
+    cursor: pointer;
+    transition: .2s;
+    justify-content: center;
+}
+
+    .login__submit:active,
+    .login__submit:focus,
+    .login__submit:hover {
+        border-color: #6A679E;
+        outline: none;
+    }
+
+/* Logout */
+
+.logout__submit {
+    background: #fff;
+    font-size: 14px;
+    padding: 16px 20px;
+    border-radius: 26px;
+    border: 1px solid #D4D3E8;
+    text-transform: uppercase;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    width: 200px;
+    color: #4C489D;
+    box-shadow: 0px 2px 2px #5C5696;
+    cursor: pointer;
+    transition: .2s;
+    justify-content: center;
+}
+
+/*
+    Header
+
+*/
+.dashboard-header.logo {
+    height: 60px;
+    margin: 15px auto 20px auto;
+    background-image: url(../images/logo.png);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.kendo-grid-column-no-padding {
+    padding: 0px !important;
+}
+
+.tool-tip-full-cell-size {
+    padding-block: 8px;
+    padding-inline: 12px;
+    display: block;
+}
+
+.export-wrapper {
+    border-radius: 5px;
+    border-style: solid;
+    background-color: #90ee90;
+}
+
+.export-menu-wrapper {
+    padding-right: 20px;
+}
+
+/* overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000; /* Ensure it's above your content */
+    pointer-events: auto; /* Block user interactions */
+}
+
+/*
+    Menu Bar
+*/
+/* Container style */
+.kendo-menu {
+    display: inline-block;
+    font-family: Arial, sans-serif;
+}
+
+/* Menu item style */
+.kendo-menu-item {
+    padding: 10px;
+    cursor: pointer;
+}
+
+    .kendo-menu-item:hover {
+        background-color: #f0f0f0;
+    }
+
+    .kendo-menu-item a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    /* Submenu style */
+    .kendo-menu-item .k-menu .k-item {
+        background-color: #fff;
+    }
+
+        .kendo-menu-item .k-menu .k-item:hover {
+            background-color: #f0f0f0;
+        }
+
+    /* Active menu item style */
+    .kendo-menu-item.k-state-active {
+        background-color: #007bff;
+        color: #fff;
+    }
+
+        .kendo-menu-item.k-state-active:hover {
+            background-color: #007bff;
+            color: #fff;
+        }
+
+        .kendo-menu-item.k-state-active a {
+            color: #fff;
+        }
+
+.dashboard-menubar.menu-bar {
+    justify-content: center;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    background-image: linear-gradient( 180deg, hsl(240deg 100% 20%) 0%, hsl(225deg 100% 40%) 33%, hsl(225deg 100% 40%) 67%, hsl(240deg 100% 20%) 100% );
+}
+
+    .dashboard-menubar.menu-bar a {
+        color: white;
+    }
+
+
+
+
+
+.mastercard-visa-logo {
+    background-image: url(../images/visa-card-logo.png);
+    width: 75px;
+    height: 60px;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.visa-logo {
+    background-image: url(../images/visa-card-logo.png);
+    width: 75px;
+    height: 60px;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.mastercard-logo {
+    background-image: url(../images/master-card-logo.png);
+    width: 75px;
+    height: 60px;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.american-express-logo {
+    background-image: url(../images/amex-card-credit-logo.png);
+    width: 75px;
+    height: 60px;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.dashboard-transactions-transaction .diners-club-logo {
+}
+
+.discover-logo {
+    background-image: url(../images/discover-logo.png);
+    width: 75px;
+    height: 60px;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+
+.label {
+    font-weight: 600;
+    margin-right: 5px;
+}
+
+
+.button-close {
+    background-color: #deb887;
+    margin-right: 10px;
+}
+
+    .button-close:hover {
+        background-color: #f5c688;
+        border: 1px solid #172a43;
+    }
+
+    .button-close:active {
+        background-color: #f5c688 !important;
+        border: 1px solid #172a43 !important;
+    }
+
+
+
+/* Refund */
+.refund-confirmation .popup-container {
+    display: flex;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+}
+
+    .refund-confirmation .popup-container.show {
+        visibility: visible;
+    }
+
+.refund-confirmation .popup-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    max-width: 50vw;
+}
+
+    .refund-confirmation .popup-content h2 {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    .refund-confirmation .popup-content p {
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+
+.refund-confirmation .close-button {
+    background-color: #f44336;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+    .refund-confirmation .close-button:hover {
+        background-color: #d32f2f;
+    }
+
+.refund-confirmation .refund-button {
+    background-color: #398318;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-right: 20px;
+    transition: background-color 0.3s ease;
+}
+
+    .refund-confirmation .refund-button:hover {
+        background-color: #214312;
+    }
+
+.refund-confirmation .buttons {
+    padding-top: 20px;
+    text-align: center;
+}
+
+.refund-confirmation .label {
+    font-weight: 600;
+}
+
+.refund-confirmation .refund-amount {
+    width: 100px;
+}
+
+/* Void */
+.void-confirmation .popup-container {
+    display: flex;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+}
+
+.popup-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    max-width: 50vw;
+}
+
+.void-confirmation .popup-content h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.void-confirmation .popup-content p {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.void-confirmation .close-button {
+    background-color: #f44336;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+    .void-confirmation .close-button:hover {
+        background-color: #d32f2f;
+    }
+
+.void-confirmation .void-button {
+    background-color: #398318;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-right: 20px;
+    transition: background-color 0.3s ease;
+}
+
+    .void-confirmation .void-button:hover {
+        background-color: #214312;
+    }
+
+.void-confirmation .buttons {
+    padding-top: 20px;
+    text-align: center;
+}
+
+.void-confirmation .label {
+    font-weight: 600;
+}
+
+.void-confirmation .void-amount {
+    width: 100px;
+}
+
+/* Void */
+.void-confirmation .popup-container {
+    display: flex;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+}
+
+    .void-confirmation .popup-container.show {
+        visibility: visible;
+    }
+
+.popup-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    max-width: 50vw;
+}
+
+.void-confirmation .popup-content h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.void-confirmation .popup-content p {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.void-confirmation .close-button {
+    background-color: #f44336;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+    .void-confirmation .close-button:hover {
+        background-color: #d32f2f;
+    }
+
+.void-confirmation .void-button {
+    background-color: #398318;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-right: 20px;
+    transition: background-color 0.3s ease;
+}
+
+    .void-confirmation .void-button:hover {
+        background-color: #214312;
+    }
+
+.void-confirmation .buttons {
+    padding-top: 20px;
+    text-align: center;
+}
+
+.void-confirmation .label {
+    font-weight: 600;
+}
+
+.void-confirmation .void-amount {
+    width: 100px;
+}
+
+.gridView {
+    height: 100%;
+    max-height: 60vh;
+}
+
+/* merchant-terminal.component.html */
+
+.dashboard-adminstration-merchant-terminal-merchant .popup-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    max-width: 100vw;
+}
+
+/*
+    Terminals
+*/
+.dashboard-adminstration-merchant-terminal-merchant .icon-container {
+    position: relative;
+}
+
+.dashboard-adminstration-merchant-terminal-merchant .credit-card-generic {
+    width: 30px;
+    height: 30px;
+    background-image: url(../images/credit-card-generic.png);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.dashboard-adminstration-merchant-terminal-merchant .check-generic {
+    width: 30px;
+    height: 30px;
+    background-image: url(../images/check-generic.png);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.dashboard-adminstration-merchant-terminal-merchant .x-mark {
+    width: 10px;
+    height: 10px;
+    background-image: url(../images/x-mark.png);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: absolute;
+    right: 5px;
+    top: 5px;
+}
+
+.dashboard-adminstration-merchant-terminal-merchant .check-mark {
+    width: 10px;
+    height: 10px;
+    background-image: url(../images/check-mark-green.png);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: absolute;
+    right: 5px;
+    top: 5px;
+}
+
+.dashboard-adminstration-merchant-terminal-merchant .tid {
+    width: 500px;
+}
+
+.dashboard-adminstration-merchant-terminal-merchant .terminal-name {
+    width: 500px;
+}
+
+.gridViewBottomPadding > .k-grid-aria-root > kendo-grid-list > .k-grid-content.k-virtual-content:last-child {
+    padding-bottom: 100px;
+}
+
+
+
+
+.k-chip-list {
+    flex-flow: column;
+    align-items: flex-start;
+}
+
+.cdk-overlay-pane {
+    overflow: auto;
+}
+
+
+.user-merchat-terminal .ng-star-inserted {
+    display: flex;
+    align-self: flex-start;
+}
+
+
+
+.dashboard-adminstration-user .header {
+    text-align: center;
+}
+
+
+
+
+
+.dashboard-adminstration-user-search-container {
+    position: relative;
+    display: inline-block;
+}
+
+.dashboard-adminstration-user-search-icon {
+    position: absolute;
+    top: 50%;
+    left: 10px; /* Adjust the left position as needed */
+    transform: translateY(-50%);
+    pointer-events: none; /* Prevent user interaction with the icon */
+}
+
+.dashboard-adminstration-user-search-textbox {
+    padding-left: 30px !important; /* Adjust the left padding to accommodate the icon */
+    vertical-align: middle; /* Vertically center the input text */
+}
+
+
+
+
+.refund-cancel .cancel-refund-button {
+    background-color: #398318;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-right: 20px;
+    transition: background-color 0.3s ease;
+}
+
+
+
+.refund-cancel .close-button {
+    background-color: #f44336;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+
+
+.void-cancel .cancle-void-button {
+    background-color: #398318;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-right: 20px;
+    transition: background-color 0.3s ease;
+}
+
+
+
+.void-cancel .close-button {
+    background-color: #f44336;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}

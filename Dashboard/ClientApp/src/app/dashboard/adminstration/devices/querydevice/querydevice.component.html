@@ -1,0 +1,55 @@
+  <section class="dashboard-adminstration-devices-query-device">
+  @if(!isLoading)
+    {
+      <div class="popup-container">
+        <div class="popup-content">
+          <div class="header">
+            <span class="h5">Query Device</span>
+          </div>
+          <form #deviceForm="ngForm" name="form">
+            <div class="d-table">
+              <div class="d-table-row">
+                <span class="d-table-cell">Account:</span>
+                <span class="d-table-cell">
+                  <select class="styled-dropdown" [(ngModel)]="account_Type_Id" required name="accountType">
+                    <option value="" disabled>Select an Account:</option>
+                    @for (accountType of accountTypes; track accountType.id) {
+                    <option [value]="accountType.id">
+                      {{ accountType.name}}
+                    </option>
+                    }
+                  </select>
+                </span>
+              </div>
+            </div>
+            @if(devices.length > 0)
+            {            
+            <kendo-grid [data]="devices">
+              <kendo-grid-column field="reference_Name" title="Name">
+                <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                  <div class="edit-icon" (click)="showEditDevice(dataItem?.id)"></div><label>{{dataItem?.reference_Name}}</label>
+                </ng-template>
+              </kendo-grid-column>
+              <kendo-grid-column field="hsn" title="HSN">
+              </kendo-grid-column>
+              <kendo-grid-column>
+                <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                  @if(dataItem.id){
+                  <i class="fa fa-trash" aria-hidden="true" (click)="deleteDevice(dataItem?.id)"></i>
+                  }
+                  @else
+                  {
+                  <i class="fa fa-solid fa-plus" (click)="showAddDevice(dataItem)"></i>
+                  }
+                </ng-template>
+              </kendo-grid-column>
+            </kendo-grid>
+            }
+            <div class="buttons d-flex justify-content-evenly">
+              <button class="close-button btn btn-warning m-1" mat-button (click)="onCloseClick()" [disabled]="processing">Close</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    }
+</section>

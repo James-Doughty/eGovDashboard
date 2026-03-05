@@ -1,0 +1,19 @@
+<section class="dialog-container" #dialogContainer>
+  <h2 mat-dialog-title class="text-center">Profile Merchant Access</h2>
+  <mat-dialog-content class="dialog-content">
+    <input type="text" name="filter" [(ngModel)]="filter" class="w-75" />
+    @for(merchant of user_merchants_filter();track  merchant.id)
+    {
+    <div>
+      <mat-checkbox [checked]="isMerchantSelected(merchant.id)"
+                    (click)="changeMerchantAccess(merchant.id)"
+                    name="merchant_access"
+                    id="merchant_access">{{merchant.merchant_Name}}</mat-checkbox>
+    </div>
+    }
+  </mat-dialog-content>
+  <mat-dialog-actions class="dialog-actions d-flex justify-content-evenly">
+    <button class="btn btn-primary" (click)="update()">Done</button>
+    <button class="btn button-close" (click)="close()">Cancel</button>
+  </mat-dialog-actions>
+</section>

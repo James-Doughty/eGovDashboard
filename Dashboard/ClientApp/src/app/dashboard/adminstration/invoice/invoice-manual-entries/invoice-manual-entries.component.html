@@ -1,0 +1,45 @@
+@if (!loading) {
+<section class="dashboard-account">
+  <form #userForm="ngForm">
+    <div class="card-header d-flex justify-content-end">
+      <span type="button" class="btn-close" aria-label="Close" (click)="close()"></span>
+    </div>
+    <div class="container py-5 h-100">
+      <div class="row d-flex justify-content-center align-items-center h-100">
+        <div class="">
+          <div class="card">
+            <div class="text-center">
+              <kendo-grid [data]="invoice_Details">
+                <kendo-grid-column field="description" title="Description">
+                  <ng-template kendoGridHeaderTemplate
+                               let-column
+                               let-columnIndex="columnIndex">
+                    <i class="fa fa-solid fa-plus" (click)="showAddManualEntry()">Add Entry</i>
+                  </ng-template>
+                  <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                    <div class="edit-icon" (click)="showEditEntry(dataItem?.id)"></div>
+                    <label>{{dataItem?.description}}</label>
+                  </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="transactions_Processed" title="# Processed" class="text-end"></kendo-grid-column>
+                <kendo-grid-column field="total_Revenue" title="Total Revenue" format="c2" class="text-end"></kendo-grid-column>
+                <kendo-grid-column field="cost_Per_Transaction" title="Cost Per Transaction" format="c2" class="text-end"></kendo-grid-column>
+                <kendo-grid-column field="discount_Fee" title="Discount Fee" format="c2" class="text-end"></kendo-grid-column>
+                <kendo-grid-column field="amount_Due" title="Amount Due" format="c2" class="text-end"></kendo-grid-column>
+                <kendo-grid-column field="convience_Fee_Collected" title="Convience Fee Collected" format="c2" class="text-end"></kendo-grid-column>
+                <kendo-grid-column field="amount_Owed" title="Amount Owed" format="c2" class="text-end"></kendo-grid-column>
+                <kendo-grid-column>
+                  <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                    <i class="fa fa-trash" aria-hidden="true" (click)="removeEntry(dataItem?.id)" ></i>
+                  </ng-template>
+                </kendo-grid-column>
+              </kendo-grid>
+              <button mat-raised-button color="primary" (click)="close()">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</section>
+}

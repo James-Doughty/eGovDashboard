@@ -1,0 +1,11 @@
+<p>notifications works!</p>
+@if (!loading) {
+<i class="fa fa-solid fa-plus" (click)="showAddNotification()"></i>
+<kendo-grid [data]="notifications">
+  <kendo-grid-column field="configuration" title="Notification">
+    <ng-template kendoGridCellTemplate let-dataItem>
+      <span>{{parseConfiguration(dataItem.configuration)}}</span><div class="edit-icon" (click)="showEditNotification(dataItem?.notification_Id)"></div>
+    </ng-template>
+  </kendo-grid-column>
+</kendo-grid>
+}

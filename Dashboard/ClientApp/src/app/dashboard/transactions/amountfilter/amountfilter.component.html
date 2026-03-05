@@ -1,0 +1,19 @@
+<section class="dashboard-transactions-amountfilter">
+  <div class="min-wrapper">
+    <label class="min-label">Min:</label>
+    <kendo-numerictextbox [(ngModel)]="min" [min]="0" [format]="'c'"
+                          (blur)="emitChange()"
+                          [spinners]="false" [step]="0" class="min">
+    </kendo-numerictextbox>
+  </div>
+  <div class="max-wrapper">
+    <label class="max-label">Max:</label>
+    <kendo-numerictextbox [(ngModel)]="max" [min]="0" [format]="'c'"
+                          (blur)="emitChange()"
+                          [spinners]="false" [step]="0" class="max">
+    </kendo-numerictextbox>
+  </div>
+  <div class="clear-wrapper">
+    <label class="clear-label" (click)="clear()">Clear</label>
+  </div>
+</section>

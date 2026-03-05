@@ -1,0 +1,35 @@
+<section class="devices">
+  @if(devices)
+  {
+  <i class="fa fa-solid fa-plus mx-2" (click)="showAddDevice()" id="Add_Devicex"></i>
+  <i class="fa fa-solid fa-cloud-download" id="Find_Devicesx" (click)="showQueryDevice()"></i>
+  <kendo-grid [data]="devices" [filterable]="true">
+    <kendo-grid-column field="reference_Name" title="Name">
+      <ng-template kendoGridFilterCellTemplate let-filter>
+        <input type="text" [(ngModel)]="reference_Name" id="reference_NameFilter" class="reference_Name-filter" />
+      </ng-template>
+      <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+        <div>
+          <span>
+            <span class="edit-icon" (click)="showEditDevice(dataItem?.id)" id="Edit_Devicex"></span><label>{{dataItem?.reference_Name}}</label>
+            <i class="fa fa-credit-card" (click)="showTerminal(dataItem?.id)"></i>
+          </span>
+          <span class="float-end">
+            <i class="fa fa-trash" aria-hidden="true" (click)="deleteDevice(dataItem?.id)" id="Delete_Devicex"></i>
+          </span>
+        </div>
+      </ng-template>
+    </kendo-grid-column>
+    <kendo-grid-column field="hsn" title="HSN">
+      <ng-template kendoGridFilterCellTemplate let-filter>
+        <input type="text" [(ngModel)]="hsn" id="hsnFilter" class="hsn-filter" />
+      </ng-template>
+    </kendo-grid-column>
+    <kendo-grid-column field="name" title="Account Type">
+      <ng-template kendoGridFilterCellTemplate let-filter>
+        <account-type [(type)]="account_Type_Id" [required]="false"></account-type>
+      </ng-template>
+    </kendo-grid-column>
+  </kendo-grid>
+  }
+</section>

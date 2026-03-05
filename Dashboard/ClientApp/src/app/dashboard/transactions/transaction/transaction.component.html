@@ -1,0 +1,428 @@
+<section class="dashboard-transactions-transaction wrapper">
+  @if (isRefreshing) {
+  <div class="loading-overlay">
+  </div>
+  }
+  @if (transaction && !intialLoad) {
+  <div class="dashboard-transactions-transaction">
+    <div class="header h5">Transaction Detail</div>
+    <div class="body">
+      <div>
+        <span class="action-buttons">
+          @if(hasEpay())
+          {
+          <a class="btn button-action button-view-epay" (click)="viewEpay()">View ePay</a>
+          }
+          <a class="btn button-action button-print" (click)="showPrintReceipt()" id="printReceipt">Print Reciept</a>
+          <a class="btn button-action button-email" (click)="showEmailReceipt()" id="Email">Email Reciept</a>
+          @if(Void)
+          {
+          <a class="btn button-action button-void" name="Void" id="Void" (click)="showVoid()">Void</a>
+          }
+          @if(isVoidCancelable)
+          {
+          <a class="btn button-action button-void-cancel" (click)="showVoidCancel()" id="Void_Cancel">Void Cancel</a>
+          }
+          <a class="btn button-action button-close" (click)="close()">Close</a>
+        </span>
+      </div>
+      <div class="information-header">
+        <span class="information-header-label label">Transaction</span>
+      </div>
+      <div class="transaction">
+        <div class="left">
+          <div class="iotptransid-wrapper">
+            <label class="iotptransid-label label" id="iotptransid" name="iotptransid">IOTP Trans Id:</label>
+            <label class="iotptransid">{{transaction.iotptrans_Id}}</label>
+          </div>
+          <div class="payment-amount-wrapped">
+            <label class="payment-amount-label label">Amount:</label>
+            <label class="payment-amount">{{paymentAmount | currency: 'USD'}}</label>
+          </div>
+          @if (refundTotalAmount > 0) {
+          <div class="refund-amount-wrapper">
+            <label class="refund-amount-label label">Refunded Amount:</label>
+            <label class="refund-amount">{{refundTotalAmount | currency: 'USD'}}</label>
+          </div>
+          }
+          @if (voidTotalAmount > 0) {
+          <div class="void-amount-wrapper">
+            <label class="void-amount-label label">Voided Amount:</label>
+            <label class="void-amount">{{voidTotalAmount | currency: 'USD'}}</label>
+          </div>
+          }
+        </div>
+        <div class="right">
+          <div class="date-time-wrapper">
+            <label class="date-time-label label">Date/Time:</label>
+            <label class="date-time">{{transaction.capture_Date  | date: 'M/d/yy h:m:ss a'}}</label>
+          </div>
+          <div class="type-wrapper">
+            <label class="type-label label">Transaction Type:</label>
+            <label class="type">{{transaction.transaction_Type}}</label>
+          </div>
+          <div class="status-wrapper">
+            <label class="status-label label">Transaction Status:</label>
+            <label class="status">{{transaction.status_Description}}</label>
+          </div>
+        </div>
+      </div>
+      <div class="customer-information-header">
+        <span class="customer-information-header-label label">Customer Information</span>
+      </div>
+      @if (ach) {
+      <div class="payment-ach">
+        <div class="ach">
+          <div>
+            <label class="payment-header-label label">Header:</label>
+            <label class="payment-header">{{ach.ach_Header}}</label>
+          </div>
+          <div>
+            <label class="payment-participantid-label label">Participant Id:</label>
+            <label class="payment-participantid">{{ach.participant_Id}}</label>
+          </div>
+          @if (customer?.company) {
+          <div class="company-name-wrapper">
+            <span class="company-label label">Company:</span>
+            <span class="customer-first-name">{{customer?.company}}</span>
+          </div>
+          }
+          <div class="customer-name-wrapper">
+            <span class="customer-name-label label">Customer Name:</span>
+            <span class="customer-first-name">{{customer?.first_Name}}</span>
+            <span class="customer-last-name-label">{{customer?.last_Name}}</span>
+          </div>
+          <div class="address-wrapper">
+            <span class="address-label label">Address:</span>
+            <div class="address-details-wrapper">
+              <div class="address1">{{customer?.address_1}}</div>
+              @if (customer?.address_2) {
+              <div class="address2">{{customer?.address_2}}</div>
+              }
+              <div class="address-details-city-state-zip">
+                <span class="city">{{customer?.city}},</span>
+                <span class="state">{{customer?.state}}</span>
+                <span class="zip">{{customer?.zip}}</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label class="payment-routing-label label">Routing:</label>
+            <label class="payment-routing">{{ach.routing}}</label>
+          </div>
+          <div>
+            <label class="payment-account-label label">Account:</label>
+            <label class="payment-account" name="Show_ACH" id="Show_ACH">{{ach.account}}</label>
+          </div>
+          <div>
+            <label class="payment-account-label label">Type:</label>
+            <label class="payment-account">{{ach.ach_Class}}</label>
+          </div>
+        </div>
+        <div class="ach-check">
+          <div class="check-header">
+            <div>
+              <div class="customer-name-wrapper">
+                <span class="customer-first-name">{{customer?.first_Name}}</span>
+                <span class="customer-last-name-label label">{{customer?.last_Name}}</span>
+              </div>
+              <div class="address-wrapper">
+                <div class="address-details-wrapper">
+                  <div class="address1">{{customer?.address_1}}</div>
+                  @if (customer?.address_2) {
+                  <div class="address2">{{customer?.address_2}}</div>
+                  }
+                  <div class="address-details-city-state-zip">
+                    <span class="city">{{customer?.city}},</span>
+                    <span class="state">{{customer?.state}}</span>
+                    <span class="zip">{{customer?.zip}}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <label class="date-time">{{transaction.capture_Date  | date: 'M/d/yy'}}</label>
+            </div>
+          </div>
+          <div class="ach-check-amount">
+            <span class="ach-check-amount-label">Amount:</span>
+            <span class="ach-check-amount-payment">{{paymentAmount | currency: 'USD'}}</span>
+          </div>
+          <div class="ach-check-amount-text">
+            {{paymentAmount | currencyToText }}
+          </div>
+          @if (ach.routing) {
+          <div class="ach-check-details d-flex">
+            <div class="payment-routing-line">
+              <span class="payment-routing-number-icon"></span>
+              <label class="payment-routing">{{ach.routing}}</label>
+              <span class="payment-routing-number-icon"></span>
+            </div>
+            <label class="payment-account">{{ach.account}}</label>
+          </div>
+          }
+        </div>
+      </div>
+      }
+      @if (card) {
+      <div class="card-wrapper">
+        <div class="card-details">
+          <div class="profile">
+            @if(card.profileId)
+            {
+            <div class="profile-wrapper">
+              <span class="profile-label label">Profile Id:</span>
+              <span class="profile-id " (click)="showProfile(card.profileId)">{{card.profileId}}</span>
+            </div>
+            }
+            @else
+            {
+            <button class="btn button-action button-create-profile" (click)="saveProfile()" name="Create_Profile" id="Create_Profile" [disabled]="creatingProfile">Create Profile</button>
+            }
+          </div>
+          @if (card.card_Holder_Name) {
+          <div class="card-holder-wrapper">
+            <span class="card-holder-name-label label">Name on Card:</span>
+            <span class="card-holder-name">{{card.card_Holder_Name}}</span>
+          </div>
+          }
+          <div class="customer-name-wrapper">
+            <span class="customer-name-label label">Customer Name:</span>
+            <span class="customer-first-name">{{customer?.first_Name}}</span>
+            <span class="customer-last-name">{{customer?.last_Name}}</span>
+          </div>
+          <div class="address-wrapper">
+            <span class="address-label label">Address:</span>
+            <div class="address-details-wrapper">
+              <div class="address1">{{customer?.address_1}}</div>
+              @if (customer?.address_2) {
+              <div class="address2">{{customer?.address_2}}</div>
+              }
+              <div class="address-details-city-state-zip">
+                <span class="city">{{customer?.city}},</span>
+                <span class="state">{{customer?.state}}</span>
+                <span class="zip">{{customer?.zip}}</span>
+              </div>
+            </div>
+          </div>
+          @if (customer?.email) {
+          <div class="email-wrapper">
+            <span class="email-label label">Email:</span>
+            <span class="email">{{customer?.email}}</span>
+          </div>
+          }
+          @if (customer?.phone) {
+          <div class="phone-wrapper">
+            <span class="phone-label label">Phone:</span>
+            <span class="phone">{{customer?.phone}}</span>
+          </div>
+          }
+          <div class="processor-ref-wrapper">
+            <div class="processor-ref-label label">Processor Ref:</div>
+            @for (cardDetail of processor_Reference; track $index) {
+            <div>
+              <span class="processor-ref">{{cardDetail.processor_Reference}}</span>
+              @if(processor_Reference.length > 1)
+              {
+              <span class="processor-ref-account-type">-{{cardDetail.account_Type}}</span>
+              }
+            </div>
+            }
+          </div>
+        </div>
+        <div class="card-display">
+          <div class="card-display-inner">
+            <div class="card-display-front">
+              <div class="card-display-bg"></div>
+              <div class="card-display-glow"></div>
+              @if(processor_Reference.length == 1)
+              {
+              <div class="card-display-processor-reference">
+                @for (cardDetail of processor_Reference; track processor_Reference) {
+                <div>
+                  <span class="card-display-processor-reference">Processor Ref:{{cardDetail.processor_Reference}}</span>
+                </div>
+                }
+              </div>
+              }
+              <div class="{{css}} card-display-logo"></div>
+              <div class="card-display-contactless">
+                <svg xmlns="http://www.w3.org/2000/svg" width="46" height="56">
+                  <path fill="none"
+                        stroke="#f9f9f9"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                        d="m35,3a50,50 0 0,1 0,50M24,8.5a39,39 0 0,1 0,39M13.5,13.55a28.2,28.5 0 0,1 0,28.5M3,19a18,17 0 0,1 0,18" />
+                </svg>
+              </div>
+              <div class="card-display-chip"></div>
+              <div class="card-display-holder">{{card.card_Holder_Name}}</div>
+              <div class="card-display-number" name="Show_CC" id="Show_CC">{{card.number}}</div>
+              <div class="card-display-valid">{{card.expiration | date: 'M/yy' }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      }
+      <div class="payment-split-header">
+        <span class="payment-split-header-label">Splits</span>
+      </div>
+      <div class="d-table payment-split-table">
+        @for (split of merchant_Terminal_Split; track split) {
+        <div class="payment-split-row d-table-row">
+          <div class="d-table-cell payment-split-service-merchant-terminal">
+            @if (split.serviceFee) {
+            <label class="payment-split-service-fee-label">*</label>
+            }
+            <span>
+              <label class="payment-split-terminal-name-label">
+                {{split.merchant_Name}}-{{split.terminal_Name}}
+              </label>
+            </span>
+            <div>
+              <label class="payment-split-terminal-name-label">
+                {{split.mid}}/{{split.tid}}
+              </label>
+            </div>
+          </div>
+          <span class="d-table-cell payment-split-amount">
+            <label class="px-1 payment-split-amount-label">{{ split.split_Amount | currency: 'USD' }}</label>
+            @if (refundAmount(split.tid) > 0) {
+            <label class="payment-split-refund-label">({{refundAmount(split.tid)  | currency: 'USD'}})</label>
+            }
+          </span>
+          <span class="d-table-cell payment-split-amount">
+            @if (split?.access && split?.refundable_Amount ?? 0 > 0) {
+            <a class="btn button-action button-refund" (click)="showRefund(split)" id="Refund" name="Refund">Refund</a>
+            }
+            @if (split?.access && split?.refund_Voidable) {
+            <a class="btn button-action button-refund" (click)="showRefundCancel(split)" id="Refund_Cancel">Refund Cancel</a>
+            }
+          </span>
+        </div>
+        }
+      </div>
+      <div class="process-details-header">
+        <span class="process-details-header-label">Process Details</span>
+      </div>
+      <div class="process-details">
+        <div class="iotptransid-wrapper">
+          <label class="iotptransid-label label">IOTP Trans Id:</label>
+          <label class="iotptransid">{{transaction.iotptrans_Id}}</label>
+        </div>
+        @if (card?.authorization_Code) {
+        <div class="auth-code-wrapper">
+          <label class="auth-code-label label">Auth Code:</label>
+          <label class="auth-code">{{card?.authorization_Code}}</label>
+        </div>
+        }
+        @if (deposit?.cr_Number) {
+        <div class="cr-number-wrapper">
+          <label class="cr-number-label label">CR Number:</label>
+          <label class="cr-number">{{deposit?.cr_Number}}</label>
+        </div>
+        }
+        @if (chargeBack) {
+        <span class="cr-charge-back-wrapper">
+          <label class="cr-charge-back-label label">Charge Back:</label>
+          <label class="cr-charge-back">{{chargeBack}}</label>
+        </span>
+        }
+        @if (deposit) {
+        <div>
+          @if (deposit!.re_Number) {
+          <div>
+            <label class="re-label label">RE:</label>
+            @for (re_doc of parseReDoc(deposit!.re_Number); track re_doc) {
+            <div>
+              <label>
+                {{re_doc?.RE_DOC_ID}}
+              </label>
+            </div>
+            }
+          </div>
+          }
+        </div>
+        }
+      </div>
+      <div>
+        <div class="comment-header">
+          <span class="comment-header-label">Comments</span>
+          <a class="btn button-action button-add-comment" (click)="showComment()" name="Add_Comment" id="Add_Comment">Add Comment</a>
+        </div>
+        <div class="">
+          @for (comment of comments; track comment) {
+          <div class="comment">
+            <div class="">
+              <span class="edit-icon" (click)="showComment(comment)" id="Edit_Comment"></span>
+              <label class="">
+                {{comment.comments}}
+              </label>
+            </div>
+            <div class="">
+              <label class="">
+                {{comment.user_Stamp}}
+              </label>
+              <label class="">
+                {{comment.time_Stamp | date: 'M/d/yy h:m:s a'}}
+              </label>
+              <span class="float-end">
+                <i class="fa fa-trash" aria-hidden="true" (click)="deleteComment(comment)" id="Delete_Comment"></i>
+              </span>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+      <div class="history-header">
+        <span class="history-header-label">Transaction History</span>
+      </div>
+      @for (group of iotp_Trans_History | groupBy: 'iotptrans_Id'; track group) {
+      <div class="history-group">
+        <div class="history-group-header">
+          <span class="history-group-capture-date-wrapper">
+            <label class="history-group-capture-date">{{ group[0].capture_Date | date: 'M/d/yy h:m:s a' }}</label>
+          </span>
+          <span class="history-group-description-wrapper">
+            <label class="history-group-description">{{ group[0].type_Description}}</label>
+          </span>
+          <span class="history-group-iotptransid-wrapper">
+            <label class="history-group-iotptransid">{{ group[0].iotptrans_Id }}</label>
+          </span>
+          <span class="history-group-amount-wrapper">
+            <label class="history-group-amount">{{ group[0].amount | currency: 'USD' }}</label>
+          </span>
+        </div>
+        @for (history of group; track history; let isFirst = $first) {
+        <div class="d-table-row  status-row">
+          <span class="status-cell-date d-table-cell px-1 text-end">
+            @if (!history.settle_Date && !history.refund_Date && !history.void_Date) {
+            <label class="status-cell-date-label">{{ history.capture_Date | date: 'M/d/yy h:m:s a' }}</label>
+            }
+            @if (history.settle_Date && !history.refund_Date && !history.void_Date) {
+            <label class="status-cell-date-label">{{ history.settle_Date | date: 'M/d/yy h:m:ss a' }}</label>
+            }
+            @if (history.refund_Date) {
+            <label class="status-cell-date-label">{{ history.refund_Date | date: 'M/d/yy h:m:ss a' }}</label>
+            }
+            @if (history.void_Date) {
+            <label class="status-cell-date-label">{{ history.void_Date | date: 'M/d/yy h:m:ss a' }}</label>
+            }
+          </span>
+          <span class="status-cell-type-description d-table-cell px-1">
+            <label class="status-cell-type-description-label">{{ history.type_Description }}</label>
+          </span>
+          <span class="status-cell-status-description d-table-cell px-1">
+            <label class="status-cell-status-description-label">{{ history.status_Description }}</label>
+          </span>
+          <span class="status-cell-userid d-table-cell px-1">
+            <label class="status-cell-userid-label">{{ history.update_UserID }}</label>
+          </span>
+        </div>
+        }
+      </div>
+      }
+    </div>
+  </div>
+  }
+</section>

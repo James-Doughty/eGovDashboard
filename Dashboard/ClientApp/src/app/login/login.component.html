@@ -1,0 +1,30 @@
+<section class="gradient-custom login pb-5 pt-4">
+  <div class="container d-flex justify-content-center align-items-center mb-5">
+    <div class="card bg-dark text-white login-card">
+      <div class="system-logo-wrapper">
+        <div class="system-logo"></div>
+      </div>
+      @switch (loginPage) {
+      @case (LoginPage.Login) {
+      <login (pageChange)="onPageChange($event)"></login>
+      }
+      @case (LoginPage.ForgotAccount) {
+      <forgotaccount (pageChange)="onPageChange($event)"></forgotaccount>
+      }
+      @case (LoginPage.NewAccount) {
+      <newaccount></newaccount>
+      }
+      @case (LoginPage.PasswordReset) {
+      <passwordreset></passwordreset>
+      }
+      @case (LoginPage.PasswordResetInvalidate) {
+      <passwordresetinvalidate></passwordresetinvalidate>
+      }
+      @case (LoginPage.SignUp) {
+      <signup (pageChange)="onPageChange($event)"></signup>
+      }
+      }
+    </div>
+  </div>
+</section>
+

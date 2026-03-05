@@ -1,0 +1,211 @@
+<section class="dashboard-adminstration-profiles-profile">
+  @if(!isLoading)
+  {
+  <div class="d-flex justify-content-evenly ">
+    <span>
+      <button class="btn btn-primary" name="deleteProfile" id="deleteProfile" (click)="deleteProfile()" [disabled]="isSaving">Delete Profile</button>
+    </span>
+    <span>
+      <button class="btn btn-primary" name="processTransaction" id="processTransaction" (click)="processTransaction()" [disabled]="isSaving">Process Transaction</button>
+    </span>
+    @if(canDelete())
+    {
+    <span>
+      <button class="btn btn-primary" name="deleteCard" id="deleteCard" (click)="deleteCard()" [disabled]="isSaving">Delete Card</button>
+    </span>
+    }
+    @if(canMakeActive())
+    {
+    <span>
+      <button class="btn btn-primary" name="makeDefault" id="makeDefault" (click)="makeDefault()" [disabled]="isSaving">Make Default</button>
+    </span>
+    }
+  </div>
+  <div class="d-flex justify-content-evenly">
+    <div class="w-50">
+      <div>
+        <div class="profile">
+          <span class="profile-label label">Profile:</span>
+          <span class="profile">{{profileId}}</span>
+        </div>
+        <div class="card-holder">
+          <span class="card-holder-label label">Name on Card:</span>
+          <span class="card-holder"><input type="text" [(ngModel)]="cardHolder" name="cardHolder" required /></span>
+        </div>
+        <div class="card-holder-address">
+          <div class="card-holder">
+            <span class="card-holder-label label">First Name:</span>
+            <span class="card-holder"><input type="text" [(ngModel)]="firstName" name="firstName" required /></span>
+          </div>
+          <div class="card-holder">
+            <span class="card-holder-label label">Last Name:</span>
+            <span class="card-holder"><input type="text" [(ngModel)]="lastName" name="lastName" required /></span>
+          </div>
+          <div>
+            <span class="card-holder-address-label label">Billing Address:</span>
+          </div>
+          <div>
+            <span class="card-holder-address"><input type="text" class="w-100" [(ngModel)]="billingAddress" name="billingAddress" /></span>
+          </div>
+          <div>
+            <span class="card-holder-address"><input type="text" class="w-100" [(ngModel)]="billingAddress2" name="billingAddress2" /></span>
+          </div>
+          <div>
+            <span class="card-holder-address-city-state-label label">City/State:</span>
+          </div>
+          <div class="card-holder-city-state">
+            <span class="card-holder-city"><input type="text" [(ngModel)]="billingCity" name="billingCity" /></span>
+            <span class="card-holder-state"><input type="text" [(ngModel)]="billingState" name="billingState" /></span>
+          </div>
+          <div>
+            <span class="card-holder-address-zip-county-label label">Zip/Country:</span>
+          </div>
+          <div class="card-holder-zip-country">
+            <span class="card-holder-zip"><input type="text" [(ngModel)]="billingZip" name="billingZip" /></span>
+            <span class="card-holder-country">
+              <country [(country_id)]="billingCountry" name="country"></country>
+            </span>
+          </div>
+        </div>
+        <div>
+          <span class="card-holder-email-label label">Email:</span>
+        </div>
+        <div class="card-holder-email">
+          <span class="card-holder-email"><input type="text" class="w-100" [(ngModel)]="billingEmail" name="billingEmail" /></span>
+        </div>
+        <div>
+          <span class="card-holder-email-label label">Phone:</span>
+        </div>
+        <div class="card-holder-phone">
+          <span class="card-holder-phone"><input type="text" class="w-100" [(ngModel)]="billingPhone" name="billingPhone" /></span>
+        </div>
+      </div>
+      <div>
+        <label class="label">Merchant Access</label><mat-icon class="material-symbols-outlined" (click)="addMerchant()">add</mat-icon>
+        @if(merchants)
+        {
+          @for(merchant of merchants; track merchant.id){
+          <div>
+            <label>{{merchant.merchant_Name}}:</label>
+            <label>{{merchant.mid}}</label>
+          </div>
+          }
+        }
+      </div>
+      <div class="d-flex  justify-content-evenly my-5">
+        <button class="btn btn-primary" (click)="update()" [disabled]="isSaving">Update</button>
+        <button class="btn button-close" (click)="close()" [disabled]="isSaving">Close</button>
+      </div>
+    </div>
+    <div>
+      @for(profile_Detail of profile_Details_Clone; track profile_Detail.account_Id)
+      {
+      <div class="d-flex">
+        <div class="card-wrapper" (click)="setActiveIndex(profile_Detail.account_Id)">
+          <div class="card-display">
+            <div class="card-display-inner">
+              <div class="card-display-front">
+                <div class="card-display-bg"></div>
+                <div class="d-flex justify-content-between">
+                  <div class="card-customer-wrapper">
+                    <div class="card-customer mx-4 small">
+                      <div>
+                        <span>
+                          {{profile_Detail?.customer?.first_Name}}
+                        </span>
+                        <span>
+                          {{profile_Detail?.customer?.last_Name}}
+                        </span>
+                        @if(isActiveIndex(profile_Detail.account_Id))
+                        {
+                        <mat-icon class="white-radio">
+                          radio_button_checked
+                        </mat-icon>
+                        }
+                        @else
+                        {
+                        <mat-icon class="white-radio">
+                          radio_button_unchecked
+                        </mat-icon>
+                        }
+                        @if(profile_Detail?.default_Account)
+                        {
+                        <span class="default_Account_background">
+                        </span>
+                        <mat-icon class="material-symbols-outlined default_Account">
+                          check_circle
+                        </mat-icon>
+                        }
+                      </div>
+                      <div>
+                        <div>
+                          {{profile_Detail?.customer?.address_1}}
+                        </div>
+                        <div>
+                          {{profile_Detail?.customer?.address_2}}
+                        </div>
+                        <div>
+                          {{profile_Detail?.customer?.city}}{{profile_Detail?.customer?.state}}{{profile_Detail?.customer?.zip}}
+                        </div>
+                        <div>
+                          {{profile_Detail?.customer?.email}}
+                        </div>
+                        <div>
+                          {{profile_Detail?.customer?.phone}}
+                        </div>
+                        <div class="text-nowrap">
+                          <span>
+                            <label>Token:</label>
+                            <span>{{profile_Detail?.card?.token}}</span>
+                          </span>
+                          <span class="mx-1">
+                            <label>Account:</label>
+                            <span>{{profile_Detail.account_Id}}</span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="{{css(profile_Detail)}} card-display-logo" style="position:relative"></div>
+                </div>
+                <div class="card-display-holder">{{profile_Detail?.card?.card_Holder_Name}}</div>
+                <div class="card-display-number" name="Show_CC" id="Show_CC">
+                  {{profile_Detail?.card?.number}}
+                </div>
+                <div class="card-display-valid month">
+                  <div>
+                    <month [(selectedMonth)]="expirationMonth"></month>
+                  </div>
+                  <div>
+                    <select class="custom-select" [(ngModel)]="expirationYear">
+                      <option *ngFor="let year of years" [value]="year">{{ year }}</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      }
+      <div class="card-wrapper">
+        <div class="card-display">
+          <div class="card-display-inner">
+            <div class="card-display-front">
+              <div class="card-display-bg"></div>
+              <div class="d-flex justify-content-between">
+                <div class="card-customer-wrapper">
+                  <div class="card-customer mx-4 small">
+                  </div>
+                </div>
+              </div>
+              <div class="card-display-holder"></div>
+              <button class="card-display-number btn btn-primary" name="Show_CC" id="Show_CC" (click)="add_Card()" [disabled]="isSaving">Add Card</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+</section>

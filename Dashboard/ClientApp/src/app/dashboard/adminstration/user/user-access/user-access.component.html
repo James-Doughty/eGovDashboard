@@ -1,0 +1,61 @@
+<div class="dashboard-adminstration-user">
+  <button class="btn btn-success m-1" mat-button (click)="onSaveClick()">
+    Done
+  </button>
+  <button class="close-button btn btn-warning m-1" mat-button (click)="onCloseClick()">Cancel</button>
+  <div class="merchant-grid">
+    <kendo-grid [data]="merchants"
+                [navigable]="true"
+                #gridview
+                [resizable]="true"
+                [sortable]="true"
+                [selectable]="true"
+                [filterable]="true">
+      <kendo-grid-column class="kendo-grid-column-no-padding" field="merchant">
+        <ng-template kendoGridFilterCellTemplate let-filter>
+          <input type="text" [(ngModel)]="name_filter" id="merchantFilter" class="merchant-filter" />
+        </ng-template>
+        <ng-template kendoGridHeaderTemplate
+                     let-column
+                     let-columnIndex="columnIndex">
+          Merchant Name
+        </ng-template>
+        <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+          <span>
+            <span class="check-box-overlay">
+            </span>
+            <mat-checkbox (click)="$event.preventDefault()"
+                          [checked]="hasTerminalAccess(dataItem?.id,null) || hasMerchantAccess(dataItem?.id)"></mat-checkbox>
+            <label>{{dataItem?.merchant_Name}}</label>
+          </span>
+          <span>
+            <mat-checkbox [checked]="hasMerchantAccess(dataItem?.id)" (click)="changeMerchantLevelAccess(dataItem?.id)">Merchant Level Access</mat-checkbox>
+          </span>
+        </ng-template>
+      </kendo-grid-column>
+      <ng-template kendoGridDetailTemplate let-dataItem>
+        <kendo-grid [data]="dataItem?.terminals"
+                    #terminalGridview
+                    [resizable]="true">
+          <kendo-grid-column class="kendo-grid-column-no-padding" field="terminal_Name">
+            <ng-template kendoGridHeaderTemplate
+                         let-column
+                         let-columnIndex="columnIndex">
+              Terminal Name{{hasMerchantAccess(dataItem?.id)}}
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItemTermial let-rowIndex="rowIndex">
+              <span>
+                <mat-checkbox [checked]="hasTerminalAccess(dataItem?.id, dataItemTermial?.id) || hasMerchantAccess(dataItem?.id)"
+                              [disabled]="hasMerchantAccess(dataItem?.id)"
+                              (click)="changeTerminalAccess(dataItem?.id, dataItemTermial?.id)"></mat-checkbox>
+              </span>
+              <span>
+                <label>{{dataItemTermial?.terminal_Name}}</label>
+              </span>
+            </ng-template>
+          </kendo-grid-column>
+        </kendo-grid>
+      </ng-template>
+    </kendo-grid>
+  </div>
+</div>

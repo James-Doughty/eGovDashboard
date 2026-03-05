@@ -1,0 +1,21 @@
+<div class="popup-container">
+  <div class="popup-content">
+    @if(title)
+    {
+    <h2 mat-dialog-title>{{ title }}</h2>
+    }
+    @if(message)
+    {
+    <mat-dialog-content>{{ message }}</mat-dialog-content>
+    }
+    @if(html)
+    {
+    <div #htmlContainer [innerHTML]="html"></div>
+    }
+    <mat-dialog-actions class="d-flex justify-content-evenly">
+      <button class="close-button" mat-button (click)="onCloseClick()">Close</button>
+    </mat-dialog-actions>
+  </div>
+</div>
+
+

@@ -1,0 +1,80 @@
+<section class="dashboard-adminstration-merchant-terminal-merchant">
+  <div class="popup-container">
+    <div class="popup-content">
+      <div class="header">
+        <span class="h5">{{ action }} Merchant</span>
+      </div>
+      <form #merchantForm="ngForm" (ngSubmit)="onSaveClick()">
+        <div class="d-table">
+          <div class="d-table-row">
+            <span class="d-table-cell">MID:</span>
+            <span class="d-table-cell">
+              <input type="text" [(ngModel)]="MID" placeholder="Auto generate" name="mid" (blur)="checkForExistsingMid()" />
+              @if (id) {
+              <span><input type="checkbox" [(ngModel)]="updateMID" name="regenerate_mid" />Regenerate Mid</span>
+              }
+            </span>
+          </div>
+          <div class="d-table-row">
+            <span class="d-table-cell">Merchant Name:</span>
+            <span class="d-table-cell">
+              <input type="text" [(ngModel)]="merchant_Name" name="merchant_Name" required />
+            </span>
+          </div>
+          <div class="d-table-row">
+            <span class="d-table-cell">Short Name:</span>
+            <span class="d-table-cell">
+              <input type="text" [(ngModel)]="shortName" name="shortName" required />
+            </span>
+          </div>
+          <div class="d-table-row">
+            <span class="d-table-cell">State Org:</span>
+            <span class="d-table-cell">
+              <input type="text" [(ngModel)]="stateOrg" name="stateOrg" required />
+            </span>
+          </div>
+          <div class="d-table-row">
+            <span class="d-table-cell">Other Number:</span>
+            <span class="d-table-cell">
+              <input type="text" [(ngModel)]="otherNumber" name="otherNumber" required />
+            </span>
+          </div>
+          <div class="d-table-row">
+            <span class="d-table-cell">Address:</span>
+            <span class="d-table-cell">
+              <input type="text" [(ngModel)]="address" name="address"  />
+            </span>
+          </div>
+          <div class="d-table-row">
+            <span class="d-table-cell">Address 2:</span>
+            <span class="d-table-cell">
+              <input type="text" [(ngModel)]="address2" name="address2"  />
+            </span>
+          </div>
+          <div class="d-table-row">
+            <span class="d-table-cell">City:</span>
+            <span class="d-table-cell">
+              <input type="text" [(ngModel)]="city" name="city"  />
+            </span>
+          </div>
+          <div class="d-table-row">
+            <span class="d-table-cell">State:</span>
+            <span class="d-table-cell">
+              <input type="text" [(ngModel)]="state" name="state"  />
+            </span>
+          </div>
+          <div class="d-table-row">
+            <span class="d-table-cell">Zip:</span>
+            <span class="d-table-cell">
+              <input type="text" [(ngModel)]="zip" name="zup"  />
+            </span>
+          </div>
+        </div>
+        <div class="buttons d-flex justify-content-evenly">
+          <button class="save-merchant-button btn btn-success m-1" mat-button [disabled]="!merchantForm.valid">Save</button>
+          <button class="close-button btn btn-warning m-1" mat-button (click)="onCloseClick()">Close</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

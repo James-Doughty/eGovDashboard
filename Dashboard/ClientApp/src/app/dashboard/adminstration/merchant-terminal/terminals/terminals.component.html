@@ -1,0 +1,171 @@
+<section class="dashboard-adminstration-merchant-terminal-merchant">
+  <div class="grid-container">
+    @if (!initalLoad) {
+      <kendo-grid [data]="gridView"
+        #gridview
+        [sort]="sort"
+        [sortable]="true"
+        [class]="'gridView'"
+        (sortChange)="sortChange($event)"
+        [filterable]="gridView.data.length > 0"
+        >
+        <kendo-grid-column class="kendo-grid-column-no-padding" field="terminal_Name">
+          <ng-template kendoGridFilterCellTemplate let-filter>
+            <input type="text" [(ngModel)]="terminal_Name" id="terminal_NameFilter" class="merchant-name-filter" />
+          </ng-template>
+          <ng-template kendoGridHeaderTemplate
+            let-column
+            let-columnIndex="columnIndex">
+            Terminal
+            <i class="fa fa-solid fa-plus" (click)="showAddTerminal($event)"></i>
+          </ng-template>
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <div class="edit-icon" (click)="showEditTerminal(dataItem?.id)"></div>
+            <label>{{dataItem?.terminal_Name}}</label>
+            @if (dataItem?.service_Fee) {
+              <span>*</span>
+            }
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column class="kendo-grid-column-no-padding" field="tid">
+          <ng-template kendoGridFilterCellTemplate let-filter>
+            <input type="text" [(ngModel)]="tid" id="tidFilter" class="tid-filter" />
+          </ng-template>
+          <ng-template kendoGridHeaderTemplate
+            let-column
+            let-columnIndex="columnIndex">
+            TID
+          </ng-template>
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <div class="d-flex justify-content-between">
+              <label>{{dataItem?.tid}}</label>
+              <div class="edit-icon" (click)="showEditTerminal(dataItem?.id)"></div>
+            </div>
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column class="kendo-grid-column-no-padding" [filterable]="false" [width]="70">
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <div class="d-flex">
+              <span class="icon-container">
+                <label class="credit-card-generic"></label>
+                <span [class.x-mark]="dataItem?.lock_CC" [class.check-mark]="!dataItem?.lock_CC"></span>
+              </span>
+              <span class="icon-container">
+                <label class="check-generic"></label>
+                <span [class.x-mark]="dataItem?.lock_Ach" [class.check-mark]="!dataItem?.lock_Ach"></span>
+              </span>
+            </div>
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column class="kendo-grid-column-no-padding" field="fund" [filterable]="false" [width]="70">
+          <ng-template kendoGridHeaderTemplate
+            let-column
+            let-columnIndex="columnIndex">
+            Fund
+          </ng-template>
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <div class="d-flex text-center">
+              <label>{{dataItem?.fund}}</label>
+            </div>
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column class="kendo-grid-column-no-padding" field="org" [filterable]="false" [width]="70">
+          <ng-template kendoGridHeaderTemplate
+            let-column
+            let-columnIndex="columnIndex">
+            Org
+          </ng-template>
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <div class="d-flex justify-content-between">
+              <label>{{dataItem?.org}}</label>
+            </div>
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column class="kendo-grid-column-no-padding" field="activity" [filterable]="false" [width]="70">
+          <ng-template kendoGridHeaderTemplate
+            let-column
+            let-columnIndex="columnIndex">
+            Activity
+          </ng-template>
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <div class="d-flex justify-content-between">
+              <label>{{dataItem?.activity}}</label>
+            </div>
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column class="kendo-grid-column-no-padding" field="source" [filterable]="false" [width]="70">
+          <ng-template kendoGridHeaderTemplate
+            let-column
+            let-columnIndex="columnIndex">
+            Source
+          </ng-template>
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <div class="d-flex justify-content-between">
+              <label>{{dataItem?.source}}</label>
+            </div>
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column class="kendo-grid-column-no-padding" field="project" [filterable]="false" [width]="70">
+          <ng-template kendoGridHeaderTemplate
+            let-column
+            let-columnIndex="columnIndex">
+            Project
+          </ng-template>
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <div class="d-flex justify-content-between">
+              <label>{{dataItem?.project}}</label>
+            </div>
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column class="kendo-grid-column-no-padding" field="grant_Id" [filterable]="false" [width]="70">
+          <ng-template kendoGridHeaderTemplate
+            let-column
+            let-columnIndex="columnIndex">
+            Grant
+          </ng-template>
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <div class="d-flex justify-content-between">
+              <label>{{dataItem?.grant_Id}}</label>
+            </div>
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column class="kendo-grid-column-no-padding" field="serial" [filterable]="false" [width]="70">
+          <ng-template kendoGridHeaderTemplate
+            let-column
+            let-columnIndex="columnIndex">
+            Serial
+          </ng-template>
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <div class="d-flex justify-content-between">
+              <label>{{dataItem?.serial}}</label>
+            </div>
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column class="kendo-grid-column-no-padding" field="accounting_Template" [filterable]="false" [width]="150">
+          <ng-template kendoGridHeaderTemplate
+            let-column
+            let-columnIndex="columnIndex">
+            Template
+          </ng-template>
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <div class="d-flex justify-content-between">
+              <label>{{dataItem?.accounting_Template}}</label>
+            </div>
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column class="kendo-grid-column-no-padding" field="name" [width]="200">
+          <ng-template kendoGridHeaderTemplate
+            let-column
+            let-columnIndex="columnIndex">
+            Account
+          </ng-template>
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <div class="d-flex justify-content-between">
+              <label>{{dataItem?.name}}</label>
+            </div>
+          </ng-template>
+        </kendo-grid-column>
+      </kendo-grid>
+    }
+  </div>
+</section>

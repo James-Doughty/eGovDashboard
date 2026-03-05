@@ -1,0 +1,31 @@
+<section class="login-forgotaccount  text-center">
+  <h2 class="fw-bold mb-2 text-uppercase">Forgot Account</h2>
+  <div class="mb-md-5 mt-md-4 pb-5">
+    <form #forgotAccountForm="ngForm">
+        <div>
+          <label for="email" id="labelUserNameEmail" name="labelUserNameEmail">User Name or Email:</label>
+        </div>
+        <div>
+          <input type="email" name="email" [(ngModel)]="email" required (input)="isFormSubmitted = false">
+          @if (isFormSubmitted
+          && (forgotAccountForm.controls.email.errors?.required)) {
+          <div class="alert alert-danger" role="alert">
+            @if (forgotAccountForm.controls.email.errors?.required) {
+            <div>Email/User Name is required.</div>
+            }
+          </div>
+          }
+        </div>
+        <div class="password__reset_wrapper">
+          <button class="button password__reset" [disabled]="isSubmitting" 
+                  (click)="resetPassword(forgotAccountForm)">
+            @if (isSubmitting) {
+            <div class="processing-spinner"></div>
+            }
+            <span class="button__text">Reset Password</span>
+          </button>
+        </div>
+        <p class="small mb-5 pb-lg-2"><button class="hyperlink" [disabled]="isSubmitting"  (click)="changePage(LoginPage.Login)">Already have an account? Sign In</button></p>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+@if (terminals) {
+  <section class="dashboard-adminstration-merchant-terminal-tooltip-terminal">
+    @for (terminal of terminals | orderBy:'terminal_Name'; track terminal) {
+      <div style="white-space:nowrap">
+        {{terminal.terminal_Name}}/{{terminal.tid}}
+      </div>
+    }
+  </section>
+}

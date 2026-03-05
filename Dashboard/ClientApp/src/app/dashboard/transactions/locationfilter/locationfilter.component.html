@@ -1,0 +1,32 @@
+<section class="dashboard-transactions-locationfilter" >
+  <input type="text" [(ngModel)]="filter" id="filter" placeholder="Search"
+    class="search"  />
+  <label (click)="clear()"
+  class="clear">Clear</label>
+  @for (merchant of merchants; track merchant) {
+  <div class="list">
+    <input type="checkbox" [id]="merchant.id" [checked]="merchant.include"
+           class="list-checkbox"
+           [value]="merchant" (change)="onMerchantSelect($event,merchant)">
+    <span (click)="onMerchantExpand(merchant)">
+      <label class="list-merchant">{{ merchant.merchant_Name }}</label>
+      <span class="material-icons">expand_more</span>
+    </span>
+    @if (merchant.showTerminals) {
+    <div>
+      <ul class="list-terminals-wrapper">
+        @for (terminal of merchant.terminals; track terminal) {
+        <li class="list-terminals-list">
+          <input type="checkbox" [id]="terminal.id" [value]="terminal" [checked]="terminal.include"
+                 (change)="onTerminalSelect($event,merchant,terminal)"
+                 class="list-terminals-terminal">
+          <label [for]="terminal.id"
+                 class="list-terminals-terminal-label">{{ terminal.terminal_Name }}</label>
+        </li>
+        }
+      </ul>
+    </div>
+    }
+  </div>
+  }
+</section>

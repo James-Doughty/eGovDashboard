@@ -1,0 +1,54 @@
+<div class="popup-container">
+  <div class="popup-content">
+    <h2 mat-dialog-title>Two Factor Authentication</h2>
+    @if(verificationCodeSent)
+    {
+    <div class="d-flex flex-column align-items-center">
+      <div>
+        @for(digit of verificationCode; let i = $index; track digit)
+        {
+        <input type="text" maxlength="1" [(ngModel)]="verificationCode[i]" class="verificationCode"
+               name="digit{{i}}" id="digit{{i}}" (focus)="selectText(i)" (paste)="handlePaste($event)"
+               (input)="moveToNext($event, i)" required>
+        }
+      </div>
+      <div>
+        <button class="button button_2fa button_2fa_verify" (click)="verify()" [disabled]="isProcessing">Verify</button>
+        <span class="fa fa-refresh pt-3 text-muted retry" (click)="resend()">Retry</span>
+      </div>
+    </div>
+    }
+    @else {
+    <div>Send authentication to:</div>
+    @if(maskedEmail)
+    {
+    <div>
+      <button class="button button_2fa" (click)="send2FA('email')">{{maskedEmail}}</button>
+    </div>
+    }
+    @if(maskedPhone)
+    {
+    <div>
+      <button class="button button_2fa" (click)="send2FA('sms')">{{maskedPhone}}</button>
+    </div>
+    }
+    @if(maskedOther)
+    {
+    <div>
+      <button class="button button_2fa" (click)="send2FA()">{{maskedOther}}</button>
+    </div>
+    }
+    @if(isInitActiveAccount())
+    {
+      <div class="">
+        <div class="label">Use Other Account:</div>
+        <input type="text" [(ngModel)]="two_factor_authentication" name="two_factor_authentication" /><button class="button button_2fa" (click)="send2FA()">Send</button>
+        <span class="d-block">(Email or Phone Number)</span>
+      </div>
+    }
+    <mat-dialog-actions class="d-flex justify-content-evenly">
+      <button class="close-button btn btn-warning m-1" mat-button (click)="onCloseClick()">Close</button>
+    </mat-dialog-actions>
+    }
+  </div>
+</div>

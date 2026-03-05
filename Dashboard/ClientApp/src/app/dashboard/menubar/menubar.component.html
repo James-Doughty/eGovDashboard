@@ -1,0 +1,19 @@
+<section class="d-flex dashboard-menubar menu-bar">
+  <kendo-menu [items]="_menubar">
+    <ng-template kendoMenuItemLinkTemplate let-item="item" let-index="index">
+      <span [kendoMenuItemLink]="index" 
+            [class]="index.toString().includes('_') ? 'dashboard-menubar-sub-item' : 'dashboard-menubar-item'">
+        @if (item.url) {
+        <a class="dashboard-menubar-link w-100" (click)="routeUrl(item.url)">{{ item.text }}</a>
+        } @else {
+        <a class="dashboard-menubar-link">{{ item.text }}</a>
+        }
+        @if (item.items && item.items.length) {
+        <span class="dashboard-menubar-expand"
+              [class]="index.toString().includes('_') ? 'text-black' : 'text-white'"
+              [kendoMenuExpandArrow]="index"></span>
+        }
+      </span>
+    </ng-template>
+  </kendo-menu>
+</section>

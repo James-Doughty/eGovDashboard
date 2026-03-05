@@ -1,0 +1,15 @@
+<section class="dashboard-adminstration-role-list-filter">
+  @if (!readonly) {
+    <select class="styled-dropdown" [(ngModel)]="id" required>
+      <option value="" disabled>-Select Role-</option>
+      @for (role of roles; track role) {
+        <option [value]="role.id">
+          {{ role.role }}
+        </option>
+      }
+    </select>
+  }
+  @if (readonly) {
+    <div>{{resolve()}}</div>
+  }
+</section>

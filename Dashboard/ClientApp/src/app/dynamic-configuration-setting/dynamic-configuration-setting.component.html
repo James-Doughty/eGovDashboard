@@ -1,0 +1,71 @@
+<section class="dynamic-configuration-setting">
+  @for(key of objectKeys; track key)
+  {
+  @if(isObject(typeofObject[key]) && dataType !== 'dropdownlist')
+  {
+  <div class="d-flex flex-column k-clear-both my-2 mx-2">
+    <dynamic-configuration-setting [setting]="typeofObject[key]" [allowEnabled]="allowEnabled"></dynamic-configuration-setting>
+  </div>
+  }
+  @else
+  {
+  @if(key === 'description')
+  {
+  <span [class]="dataType ? key : key + '-row'" class="d-flex  ">
+    @if(dataType){
+    @if(required && allowEnabled)
+    {
+    <span class="dataType-spacer"></span>
+    }
+    @else if(allowEnabled)
+    {
+    <mat-checkbox [checked]="isUsed" (change)="changeUsed($event)">
+    </mat-checkbox>
+    }
+    }
+    <label [innerHTML]="description"></label>
+  </span>
+  }
+  @if(key === 'helpText')
+  {
+  <i class="material-icons helpText" (click)="showHelpPopup(helpText)">help</i>
+  }
+  @if(key == 'default'){
+  <span class="default">
+    @switch(dataType)
+    {
+    @case ('dropdownlist') {
+    <select [(ngModel)]="default" class="styled-dropdown" required>
+      <option [ngValue]="null" disabled>Select</option>
+      @for (item of dropdownlist_Selection; track item.value) {
+      <option [ngValue]="item.value">
+        {{ item.description }}
+      </option>
+      }
+    </select>
+    }
+    @case ('text') {
+    <input type="text" [(ngModel)]="default" [disabled]="!enabled">
+    }
+    @case ('numeric') {
+    <kendo-numerictextbox [(ngModel)]="default" [min]="0" [format]="'#'"
+                          [decimals]="0" [autoCorrect]="true" [disabled]="!enabled"
+                          [spinners]="false" [step]="0">
+    </kendo-numerictextbox>
+    }
+    @case ('decimal') {
+    <kendo-numerictextbox [(ngModel)]="default" [min]="0"
+                          [autoCorrect]="true" [spinners]="false" [step]="0" [disabled]="!enabled">
+    </kendo-numerictextbox>
+    }
+    @case ('boolean') {
+    <mat-checkbox [checked]="default" [disabled]="!enabled"
+                  (change)="default = $event.checked">
+    </mat-checkbox>
+    }
+    }
+  </span>
+  }
+  }
+  }
+</section>

@@ -1,0 +1,66 @@
+<section class="dashboard-adminstration-account-type-configuration">
+  @if(!isLoadingProcessor && !isLoadingAccountType)
+  {
+  <div>
+    @if ((account_Type !== null && account_Type !== undefined && account_Type > 0) || (account_Type === null))
+    {
+    <select class="styled-dropdown" [(ngModel)]="account_Type" required>
+      <option value="" disabled>Select an Account Type</option>
+      @for (accountType of account_Types; track accountType) {
+      <option [value]="accountType.id">
+        {{ accountType.name }}
+      </option>
+      }
+    </select>
+    <span class="buttons">
+      <button class="btn btn-success m-1" mat-button (click)="newAccountType()">
+        New
+      </button>
+    </span>
+    <input type="checkbox" [(ngModel)]="onlyActive" />Only Active
+    }
+  </div>
+  @if(account_Type)
+  {
+  <span>
+    <input type="text" [(ngModel)]="account_name" required placeholder="Account Type Name">
+  </span>
+  @if ((account_Type !== null && account_Type !== undefined && account_Type < 0))
+  {
+  <span class="buttons">
+    <button class="btn btn-success m-1" mat-button (click)="canelNewAccountType()">
+      Cancel
+    </button>
+  </span>
+  }
+
+  @if(account_name)
+  {
+    <div>
+      <select class="styled-dropdown" [(ngModel)]="processor_id" required>
+        <option value="" disabled>Select an Processor</option>
+        @for (processor of processors; track processor.id) {
+        <option [value]="processor.id">
+          {{ processor.processor }}
+        </option>
+        }
+      </select>
+    </div>
+    @if(processor_id)
+    {
+    <div class="d-flex">
+      <dynamic-configuration-setting [setting]="configuration"></dynamic-configuration-setting>
+    </div>
+    }
+  }
+ }
+    @if(account_Type)
+    {
+    <div class="buttons d-flex justify-content-evenly mt-3">
+      <button class="save-merchant-button btn btn-success m-1" mat-button [disabled]="!processor_id" (click)="save()">
+        Save
+      </button>
+    </div>
+    }
+  }
+</section>

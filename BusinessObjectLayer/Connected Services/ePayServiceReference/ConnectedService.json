@@ -1,0 +1,65 @@
+{
+  "ExtendedData": {
+    "inputs": [
+      "https://epay2dev.wvsto.com/epay/epayservice.asmx"
+    ],
+    "collectionTypes": [
+      "System.Array",
+      "System.Collections.Generic.Dictionary`2"
+    ],
+    "namespaceMappings": [
+      "*, ePayServiceReference"
+    ],
+    "references": [
+      "Azure.Core, {Azure.Core, 1.35.0}",
+      "Azure.Identity, {Azure.Identity, 1.10.3}",
+      "BCrypt.Net-Next, {BCrypt.Net-Next, 4.0.3}",
+      "C:\\Users\\sto5409\\source\\repos\\eGovDashboard\\BusinessObjectLayer\\bin\\Debug\\net8.0\\DataAccessLayer.dll",
+      "C:\\Users\\sto5409\\source\\repos\\eGovDashboard\\BusinessObjectLayer\\bin\\Debug\\net8.0\\DependencyInjection.dll",
+      "C:\\Users\\sto5409\\source\\repos\\eGovDashboard\\BusinessObjectLayer\\bin\\Debug\\net8.0\\Model.dll",
+      "Joker, {Joker, 2.0.0}",
+      "Microsoft.AspNetCore.Http, {Microsoft.AspNetCore.Http, 2.2.2}",
+      "Microsoft.AspNetCore.Http.Abstractions, {Microsoft.AspNetCore.Http.Abstractions, 2.2.0}",
+      "Microsoft.AspNetCore.Http.Features, {Microsoft.AspNetCore.Http.Features, 2.2.0}",
+      "Microsoft.AspNetCore.WebUtilities, {Microsoft.AspNetCore.WebUtilities, 2.2.0}",
+      "Microsoft.Bcl.AsyncInterfaces, {Microsoft.Bcl.AsyncInterfaces, 1.1.1}",
+      "Microsoft.Data.SqlClient, {Microsoft.Data.SqlClient, 5.2.0}",
+      "Microsoft.Extensions.DependencyInjection, {Microsoft.Extensions.DependencyInjection, 8.0.0}",
+      "Microsoft.Extensions.DependencyInjection.Abstractions, {Microsoft.Extensions.DependencyInjection.Abstractions, 8.0.0}",
+      "Microsoft.Extensions.Logging.Abstractions, {Microsoft.Extensions.Logging.Abstractions, 8.0.0}",
+      "Microsoft.Extensions.ObjectPool, {Microsoft.Extensions.ObjectPool, 2.2.0}",
+      "Microsoft.Extensions.Options, {Microsoft.Extensions.Options, 8.0.2}",
+      "Microsoft.Extensions.Primitives, {Microsoft.Extensions.Primitives, 8.0.0}",
+      "Microsoft.Identity.Client, {Microsoft.Identity.Client, 4.56.0}",
+      "Microsoft.Identity.Client.Extensions.Msal, {Microsoft.Identity.Client.Extensions.Msal, 4.56.0}",
+      "Microsoft.IdentityModel.Abstractions, {Microsoft.IdentityModel.Abstractions, 7.3.1}",
+      "Microsoft.IdentityModel.JsonWebTokens, {Microsoft.IdentityModel.JsonWebTokens, 7.3.1}",
+      "Microsoft.IdentityModel.Logging, {Microsoft.IdentityModel.Logging, 7.3.1}",
+      "Microsoft.IdentityModel.Protocols, {Microsoft.IdentityModel.Protocols, 7.1.2}",
+      "Microsoft.IdentityModel.Protocols.OpenIdConnect, {Microsoft.IdentityModel.Protocols.OpenIdConnect, 7.1.2}",
+      "Microsoft.IdentityModel.Tokens, {Microsoft.IdentityModel.Tokens, 7.3.1}",
+      "Microsoft.Net.Http.Headers, {Microsoft.Net.Http.Headers, 2.2.0}",
+      "Microsoft.SqlServer.Server, {Microsoft.SqlServer.Server, 1.0.0}",
+      "Newtonsoft.Json, {Newtonsoft.Json, 13.0.3}",
+      "SqlTableDependency.Extensions, {SqlTableDependency.Extensions, 3.2.0}",
+      "System.ComponentModel.Annotations, {System.ComponentModel.Annotations, 4.7.0}",
+      "System.Configuration.ConfigurationManager, {System.Configuration.ConfigurationManager, 8.0.0}",
+      "System.Data.SqlClient, {System.Data.SqlClient, 4.8.6}",
+      "System.Diagnostics.DiagnosticSource, {System.Diagnostics.DiagnosticSource, 6.0.1}",
+      "System.Diagnostics.EventLog, {System.Diagnostics.EventLog, 8.0.0}",
+      "System.IdentityModel.Tokens.Jwt, {System.IdentityModel.Tokens.Jwt, 7.3.1}",
+      "System.IO.FileSystem.AccessControl, {System.IO.FileSystem.AccessControl, 5.0.0}",
+      "System.Memory.Data, {System.Memory.Data, 1.0.2}",
+      "System.Reactive, {System.Reactive, 5.0.0}",
+      "System.Runtime.CompilerServices.Unsafe, {System.Runtime.CompilerServices.Unsafe, 6.0.0}",
+      "System.Security.AccessControl, {System.Security.AccessControl, 5.0.0}",
+      "System.Security.Cryptography.ProtectedData, {System.Security.Cryptography.ProtectedData, 8.0.0}",
+      "System.Security.Principal.Windows, {System.Security.Principal.Windows, 5.0.0}",
+      "System.Text.Encodings.Web, {System.Text.Encodings.Web, 4.7.2}",
+      "System.Text.Json, {System.Text.Json, 4.7.2}",
+      "TableDependency.SqlClient, {SqlTableDependency, 8.5.8}"
+    ],
+    "targetFramework": "net8.0",
+    "typeReuseMode": "All"
+  }
+}

@@ -1,0 +1,14 @@
+@if(!isLoading)
+{
+<select [(ngModel)]="country_id" name="country" id="country" [required]="required">
+  <option value="" [disabled]="required">
+    @if(required)
+    {
+    Select a Country
+    }
+  </option>
+  @for (country of countries; track country.id) {
+  <option [value]="country.id">{{ country.alpha2Code }}</option>
+  }
+</select>
+}

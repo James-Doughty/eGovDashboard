@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="ACHValidation\**" />
+    <Compile Remove="Extended\Profile\**" />
+    <Compile Remove="Invoice\**" />
+    <Compile Remove="IotpProcessor\**" />
+    <Compile Remove="Payment_Processor\**" />
+    <Compile Remove="ProcessPending\**" />
+    <Compile Remove="Security\Crypto\**" />
+    <Compile Remove="Settlement\**" />
+    <Compile Remove="Terminal\**" />
+    <EmbeddedResource Remove="ACHValidation\**" />
+    <EmbeddedResource Remove="Extended\Profile\**" />
+    <EmbeddedResource Remove="Invoice\**" />
+    <EmbeddedResource Remove="IotpProcessor\**" />
+    <EmbeddedResource Remove="Payment_Processor\**" />
+    <EmbeddedResource Remove="ProcessPending\**" />
+    <EmbeddedResource Remove="Security\Crypto\**" />
+    <EmbeddedResource Remove="Settlement\**" />
+    <EmbeddedResource Remove="Terminal\**" />
+    <None Remove="ACHValidation\**" />
+    <None Remove="Extended\Profile\**" />
+    <None Remove="Invoice\**" />
+    <None Remove="IotpProcessor\**" />
+    <None Remove="Payment_Processor\**" />
+    <None Remove="ProcessPending\**" />
+    <None Remove="Security\Crypto\**" />
+    <None Remove="Settlement\**" />
+    <None Remove="Terminal\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="HttpClient.cs" />
+    <Compile Remove="IHttpClient.cs" />
+    <Compile Remove="Login\IMSAL.cs" />
+    <Compile Remove="Login\MSAL.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Azure.Core" Version="1.51.1" />
+    <PackageReference Include="Azure.Identity" Version="1.18.0" />
+    <PackageReference Include="BCrypt.Net-Next" Version="4.1.0" />
+    <PackageReference Include="MailKit" Version="4.15.0" />
+    <PackageReference Include="MediatR" Version="14.1.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Http" Version="2.3.9" />
+    <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.9" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.3" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.3" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.3" />
+    <PackageReference Include="Microsoft.IdentityModel.Logging" Version="8.16.0" />
+    <PackageReference Include="Microsoft.IdentityModel.Protocols" Version="8.16.0" />
+    <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.16.0" />
+    <PackageReference Include="Microsoft.Net.Sdk.Compilers.Toolset" Version="10.0.103" />
+    <PackageReference Include="Serilog.Sinks.Map" Version="2.0.0" />
+    <PackageReference Include="SoapCore" Version="1.2.1.12" />
+    <PackageReference Include="System.Data.SqlClient" Version="4.9.1" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.16.0" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.3" />
+    <PackageReference Include="Twilio" Version="7.14.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\TerminalDevice\TerminalDevice\TerminalDevice.csproj" />
+    <ProjectReference Include="..\DataAccessLayer\DataAccessLayer.csproj" />
+    <ProjectReference Include="..\Model\Model.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="System.ServiceModel.Http" Version="10.0.652802" />
+    <PackageReference Include="System.ServiceModel.NetTcp" Version="10.0.652802" />
+    <PackageReference Include="System.ServiceModel.Primitives" Version="10.0.652802" />
+  </ItemGroup>
+</Project>

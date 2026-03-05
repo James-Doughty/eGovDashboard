@@ -1,0 +1,53 @@
+@if(Invoice_Id)
+{
+<kendo-grid [data]="invoice_details">
+  <kendo-grid-column field="description" title="Description">
+    <ng-template kendoGridFooterTemplate>
+      Totals
+    </ng-template>
+  </kendo-grid-column>
+  <kendo-grid-column field="transactions_Processed" title="# Processed" class="text-end">
+    <ng-template kendoGridFooterTemplate>
+      <div class="text-end">
+        {{sumUp('transactions_Processed') | currency}}
+      </div>
+    </ng-template>
+  </kendo-grid-column>
+  <kendo-grid-column field="total_Revenue" title="Total Revenue" format="c2" class="text-end">
+    <ng-template kendoGridFooterTemplate>
+      <div class="text-end">
+        {{sumUp('total_Revenue') | currency}}
+      </div>
+    </ng-template>
+  </kendo-grid-column>
+  <kendo-grid-column field="cost_Per_Transaction" title="Cost Per Transaction" format="c2" class="text-end">
+  </kendo-grid-column>
+  <kendo-grid-column field="discount_Fee" title="Discount Fee" format="c2" class="text-end">
+  </kendo-grid-column>
+  <kendo-grid-column field="amount_Due" title="Amount Due" format="c2" class="text-end">
+    <ng-template kendoGridFooterTemplate>
+      <div class="text-end">
+        {{sumUp('amount_Due')| currency}}
+      </div>
+    </ng-template>
+  </kendo-grid-column>
+  <kendo-grid-column field="convience_Fee_Collected" title="Convience Fee Collected" format="c2" class="text-end">
+    <ng-template kendoGridFooterTemplate>
+      <div class="text-end">
+        {{sumUp('convience_Fee_Collected') | currency}}
+      </div>
+    </ng-template>
+  </kendo-grid-column>
+  <kendo-grid-column field="amount_Owed" title="Amount Owed" format="c2" class="text-end">
+    <ng-template kendoGridFooterTemplate>
+      <div class="text-end">
+        {{sumUp('amount_Owed') | currency}}
+      </div>
+    </ng-template>
+  </kendo-grid-column>
+</kendo-grid>
+<span class="d-flex justify-content-evenly pt-3">
+  <button mat-raised-button color="primary" (click)="showAddEditManualEntries()">Manual Entries</button>
+  <button mat-raised-button color="primary" (click)="generateInvoice()">Generate</button>
+</span>
+}

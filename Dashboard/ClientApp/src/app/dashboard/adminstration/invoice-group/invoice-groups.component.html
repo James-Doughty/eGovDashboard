@@ -1,0 +1,49 @@
+@if (!loading) {
+<i class="fa fa-solid fa-plus mx-2" (click)="showAddInvoiceGroup()">Add new Group</i>
+<kendo-grid [data]="invoice_groups">
+  <kendo-grid-column field="group_Name" title="Group Name">
+    <ng-template kendoGridHeaderTemplate
+                 let-column
+                 let-columnIndex="columnIndex">
+      <div>Group Name</div>
+      <div>
+        <input type="text" name="group-name" [(ngModel)]="groupName" />
+      </div>
+    </ng-template>
+    <ng-template kendoGridCellTemplate let-dataItem>
+      <span>{{dataItem.group_Name}}</span><div class="edit-icon" (click)="showEditInvoiceGroup(dataItem?.id)"></div>
+    </ng-template>
+  </kendo-grid-column>
+  <kendo-grid-column field="eMail_Address" title="Email Address"></kendo-grid-column>
+  <ng-template kendoGridDetailTemplate let-dataItem>
+    <section *ngIf="dataItem.terminals">
+      <kendo-grid [data]="dataItem.terminals">
+        <kendo-grid-column field="terminal_Name" title="Terminal Name">
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <span>{{dataItem.terminal_Name}}</span>
+            @if(dataItem.service_Fee)
+            {
+            <span>(Service Fee)</span>
+            }
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="tid" title="TID"></kendo-grid-column>
+        <kendo-grid-column field="charge" title="Charge">
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            @if(dataItem.charge_Type === "%")
+            {
+            <span>{{dataItem.charge}}{{dataItem.charge_Type}}</span>
+            }
+            @else
+            {
+            <span>
+              {{dataItem.charge_Type}}{{dataItem.charge}}
+            </span>
+            }
+          </ng-template>
+        </kendo-grid-column>
+      </kendo-grid>
+    </section>
+  </ng-template>
+</kendo-grid>
+}

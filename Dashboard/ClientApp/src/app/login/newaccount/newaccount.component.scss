@@ -1,0 +1,91 @@
+.unlink-microsoft {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(7, 97, 185, 0.8);
+  border-radius: 3px;
+  font-weight: 900;
+  margin-bottom: 7px;
+}
+
+
+.unlink-google {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgb(7 97 185 / 80%);
+  margin-left: 5px;
+  border-radius: 5px;
+  margin-right: 5px;
+  font-weight: 900;
+  color: black;
+}
+
+.external-providers {
+  height: 90px;
+  flex-direction: column;
+}
+
+.google-loginBtn-wrapper {
+  background-color: transparent;
+  border: none;
+  position: relative;
+}
+
+.signin-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  color: #000;
+  white-space: nowrap;
+
+  .logo {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+
+    .logo-row {
+      display: flex;
+    }
+
+    .red, .green, .blue, .yellow {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+    }
+
+    .red {
+      background-color: #f25022;
+    }
+
+    .green {
+      background-color: #7fba00;
+    }
+
+    .blue {
+      background-color: #00a4ef;
+    }
+
+    .yellow {
+      background-color: #ffb900;
+    }
+  }
+}

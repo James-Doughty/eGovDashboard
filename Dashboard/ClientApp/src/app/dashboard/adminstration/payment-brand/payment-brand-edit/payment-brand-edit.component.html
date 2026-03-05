@@ -1,0 +1,47 @@
+<section class="dashboard-adminstration-user">
+  <div class="popup-container">
+    <div class="popup-content">
+      <div class="header">
+        <span class="h5">{{ action }} Payment Brand</span>
+      </div>
+      <form #paymentBrandForm="ngForm">
+        <div>
+          <div>
+            <span>Description</span>
+            <input type="text" [(ngModel)]="description" name="description" required />
+          </div>
+          <div>
+            <span>Brand Id</span>
+            <input type="text" [(ngModel)]="brandId" name="brandId" required />
+          </div>
+          <div>
+            <span>Deposit Location</span>
+            <input type="text" [(ngModel)]="deposit_Location" required name="deposit_Location" />
+          </div>
+          <div>
+            <span>Ticket Number</span>
+            <input type="text" [(ngModel)]="ticket_Number" required name="ticket_Number" />
+          </div>
+          <div>
+            <span>Discount Fee</span>
+            <input type="text" [(ngModel)]="discount_Fee" required name="discount_Fee" />
+          </div>
+          <div>
+            <span>Is Credit Card?</span>
+            <input type="checkbox" [(ngModel)]="is_Credit_Card" name="is_Credit_Card" />
+          </div>
+        </div>
+        @if (errorMessage) {
+          <div>{{errorMessage}}</div>
+        }
+        <div class="buttons d-flex justify-content-evenly">
+          <button class="save-merchant-button btn btn-success m-1" mat-button (click)="onSaveClick()"
+            [disabled]="!paymentBrandForm.valid || processing">
+            Save
+          </button>
+          <button class="close-button btn btn-warning m-1" mat-button (click)="onCloseClick()" [disabled]="processing">Close</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

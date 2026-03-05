@@ -1,0 +1,95 @@
+<section class="login-login">
+  <div class="card-body text-center">
+    <h2 class="fw-bold mb-2 text-uppercase">Login</h2>
+    <div class="mb-md-5 mt-md-4 pb-5">
+      <form #loginForm="ngForm" id="form" name="form" class="d-flex flex-column align-items-center" >
+        <div>
+          <div>
+            <label for="email" id="labelEmail" name="labelEmail">User Name or Email:</label>
+          </div>
+          <div>
+            <input type="email" name="email" 
+                   [(ngModel)]="email" #emailInput [required]="!emailAutofilled"
+                   (cdkAutofill)="emailAutofilled = $event.isAutofilled"
+                   id="email" autocomplete="username">
+          </div>
+          <div>
+            <label for="password" id="labelPassword" name="labelPassword" #passwordInput>Password:</label>
+          </div>
+          <div>
+            <input type="password" name="password" [(ngModel)]="password"
+                   (cdkAutofill)="passwordAutofilled = $event.isAutofilled"
+                   [required]="!passwordAutofilled" id="password" autocomplete="current-password">
+          </div>
+          <div>
+            @if (isFormSubmitted
+            && (loginForm.controls.email.errors?.required
+            || loginForm.controls.email.errors?.email
+            || loginForm.controls.password.errors?.required)) {
+            <div class="alert alert-danger" role="alert">
+              @if (loginForm.controls.email.errors?.required) {
+              <div>Email is required.</div>
+              }
+              @if (loginForm.controls.email.errors?.email) {
+              <div>Invalid email format.</div>
+              }
+              @if (loginForm.controls.password.errors?.required) {
+              <div>Password is required.</div>
+              }
+            </div>
+            }
+          </div>
+        </div>
+        <div class="login__submit_wrapper">
+          <button id="loginButton" name="loginButton"
+                  (click)="login()" class="g-recaptcha button login__submit"
+                  [disabled]="isFormsSubmitting || isMicrosoftSubmitting || isGoogleSubmitting">
+            @if (isFormsSubmitting) {
+            <div class="processing-spinner"></div>
+            }
+            <span class="button__text">Log In</span>
+          </button>
+        </div>
+        <p class="small mb-5 pb-lg-2">
+          <a class="hyperlink" id="forgotAccount" name="forgotAccount"
+             (click)="changePage(LoginPage.ForgotAccount)">Forgot password?</a>
+        </p>
+      </form>
+      <p>Or login with:</p>
+      <div class="mt-4 pt-1 d-flex external-providers align-items-center">
+        <div class="processing-spinner-wrapper">
+          @if (isMicrosoftSubmitting) {
+          <div class="processing-spinner"></div>
+          }
+          <button id="microsoftButton" name="microsoftButton" class="signin-button btn btn-primary mb-2 loginBtn" (click)="loginWithMicrosoft()" [disabled]="isFormsSubmitting || isMicrosoftSubmitting || isGoogleSubmitting">
+            <span class="logo">
+              <span class="logo-row">
+                <span class="red"></span>
+                <span class="green"></span>
+              </span>
+              <span class="logo-row">
+                <span class="blue"></span>
+                <span class="yellow"></span>
+              </span>
+            </span>
+            Sign In with Microsoft
+          </button>
+        </div>
+        <button class="google-loginBtn-wrapper" [disabled]="isFormsSubmitting || isMicrosoftSubmitting || isGoogleSubmitting">
+          <div class="processing-spinner-wrapper">
+            @if (isGoogleSubmitting) {
+            <div class="processing-spinner"></div>
+            }
+            <google-sign-in (credentialResponse)="handleCredentialResponse($event)"></google-sign-in>
+          </div>
+        </button>
+      </div>
+    </div>
+    <div>
+      <p class="mb-0">
+        Don't have an account? <a name="signUp" id="signUp" class="fw-bold hyperlink"
+                                  (click)="showSignUp(LoginPage.SignUp)">Sign Up</a>
+      </p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,43 @@
+<section class="comment-confirmation">
+  <div class="popup-container">
+    <div class="popup-content">
+      <div>
+        <label class="iotptransid-label label" label>Iotp Trans Id:</label><span class="iotptransid">{{iotptrans_Id}}</span>
+      </div>
+      <div>
+        <label class="capture-date-label label">Date/Time:</label><span class="capture-date">{{capture_Date  | date: 'M/d/yy h:m:ss a'}}</span>
+      </div>
+      @for (split of splits; track split) {
+        <div>
+          <div>
+            <label class="merchant-label label">Merchant:</label><span class="merchant">{{merchant_Name(split)}}</span>
+          </div>
+          <div>
+            <label class="terminal-label label">Terminal:</label><span class="terminal">{{terminal_Name(split)}}</span>
+          </div>
+          <div>
+            <label class="amount-label label">Amount:</label><span class="split-amount">{{split_Amount(split) | currency: 'USD'}}</span>
+          </div>
+        </div>
+      }
+      <div>
+        <div class="comments-label">
+          Comments:
+        </div>
+        <kendo-textarea placeholder="Add any additional comments"
+          [rows]="3"
+          [(ngModel)]="comments"
+          class="comments"
+          resizable="vertical">
+        </kendo-textarea>
+      </div>
+      <div class="buttons d-flex justify-content-evenly">
+        <button class="btn btn-success" (click)="onSaveClick()" [disabled]="!hasComments()">Save Comment</button>
+        <button class="btn btn-warning" (click)="onCloseClick()">Close</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+

@@ -1,0 +1,17 @@
+/* profile-merchant.component.scss */
+.dialog-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.dialog-content {
+  flex: 1 1 auto;
+  overflow-y: auto; /* Allows content to scroll if it overflows */
+}
+
+.dialog-actions {
+  flex-shrink: 0; /* Ensures actions do not shrink */
+  padding: 16px; /* Add padding if needed */
+  border-top: 1px solid #e0e0e0; /* Optional: adds a border to separate actions from content */
+}

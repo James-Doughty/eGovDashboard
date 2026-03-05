@@ -1,0 +1,32 @@
+<section class="transactions">
+  <kendo-menu [openOnClick]="{ toggle: 'click' }">
+    <kendo-menu-item text="Date" cssClass="text-black">
+      <ng-template kendoMenuItemTemplate let-item="item" let-index="index">
+        <span>
+          Date:
+        </span>
+      </ng-template>
+      <ng-template kendoMenuItemContentTemplate>
+        <transactions-datefilter [activeFilters]="activeFilters" (activeFiltersEvent)="activeFiltersChange($event)"
+                                 #dateFilter></transactions-datefilter>
+      </ng-template>
+    </kendo-menu-item>
+    <kendo-menu-item text="Location" cssClass="text-black">
+      <ng-template kendoMenuItemContentTemplate>
+        <transactions-locationfilter [userMerchant_Filter]="userMerchant_Filter"
+                                     (userMerchant_FilterEvent)="userMerchant_Filter = $event"
+                                     [filter]="location_filter"
+                                     (filterEvent)="location_filter = $event"
+                                     #locationFilter></transactions-locationfilter>
+      </ng-template>
+    </kendo-menu-item>
+    <kendo-menu-item text="Amount" cssClass="text-black">
+      <ng-template kendoMenuItemContentTemplate>
+        <transactions-amountfilter [amountFilter]="amount_Filter"
+                                   (amountFilterEvent)="amount_Filter = $event"
+                                   #amountFilter></transactions-amountfilter>
+      </ng-template>
+    </kendo-menu-item>
+  </kendo-menu>
+  <mass-transactions-details #transactionDetails></mass-transactions-details>
+</section>

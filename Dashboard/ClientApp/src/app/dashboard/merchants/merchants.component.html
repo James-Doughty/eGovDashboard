@@ -1,0 +1,12 @@
+<select class="styled-dropdown" [(ngModel)]="selectedMerchantId" [required]="required">
+  <option value="" [disabled]="required">
+    @if(required){
+      Select a Merchant
+    }
+  </option>
+  @for (merchant of merchants; track merchant) {
+    <option [value]="merchant.id">
+      {{ merchant.merchant_Name }}
+    </option>
+  }
+</select>

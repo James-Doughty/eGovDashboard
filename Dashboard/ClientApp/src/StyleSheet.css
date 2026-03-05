@@ -1,0 +1,8 @@
+body {
+}
+
+.kendo-grid-column-no-padding {
+    padding-block: 0px;
+    padding-inline: 0px;
+}
+

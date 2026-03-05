@@ -1,0 +1,105 @@
+<section class="dashboard-adminstration-user-management">
+  @if (!initalLoad) {
+  <span class="main-container">
+    <span class="user-managements">
+      @if (!loading) {
+      <span class="fa fa-refresh user-managements-fa-refresh" (click)="refresh()"></span>
+      }
+      @if (loading) {
+      <span class="fa fa-refresh fa-spin user-managements-fa-spin"></span>
+      }
+      <label class="user-managements-totalCount">Total Count:</label>{{ totalCount  | number}}
+    </span>
+    <i class="fa fa-solid fa-plus" (click)="showAddUser()"></i>
+  </span>
+  }
+  <div [ngClass]="{'visually-hidden': !isMerchantLoaded}">
+    <merchants [merchantid]="merchantId" (merchantidEvent)="merchantId = $event" [required]="false"
+               (loadedEvent)="isMerchantLoaded = $event"></merchants>
+  </div>
+  @if (!initalLoad && isMerchantLoaded) {
+    <kendo-grid [data]="gridView"
+                (scrollBottom)="loadNextResults()"
+                [navigable]="true"
+                #gridview
+                [resizable]="true"
+                [sort]="sort"
+                [sortable]="true"
+                [class]="'gridView gridViewBottomPadding'"
+                (sortChange)="sortChange($event)"
+                [filterable]="true">
+      <kendo-grid-column class="kendo-grid-column-no-padding" field="first">
+        <ng-template kendoGridFilterCellTemplate let-filter>
+          <input type="text" [(ngModel)]="first" id="firstFilter" class="first-filter" />
+        </ng-template>
+        <ng-template kendoGridHeaderTemplate
+                     let-column
+                     let-columnIndex="columnIndex">
+          First Name
+        </ng-template>
+        <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+          <label>{{dataItem?.first}}</label>
+        </ng-template>
+      </kendo-grid-column>
+      <kendo-grid-column class="kendo-grid-column-no-padding" field="last" title="Last Name">
+        <ng-template kendoGridFilterCellTemplate let-filter>
+          <input type="text" [(ngModel)]="last" id="lastFilter" class="last-filter" />
+        </ng-template>
+        <ng-template kendoGridHeaderTemplate
+                     let-column
+                     let-columnIndex="columnIndex">
+          Last Name
+        </ng-template>
+        <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+          <label>{{dataItem?.last}}</label>
+        </ng-template>
+      </kendo-grid-column>
+      <kendo-grid-column class="kendo-grid-column-no-padding" field="email" title="Email">
+        <ng-template kendoGridFilterCellTemplate let-filter>
+          <input type="text" [(ngModel)]="email" id="emailFilter" class="email-filter" />
+        </ng-template>
+        <ng-template kendoGridHeaderTemplate
+                     let-column
+                     let-columnIndex="columnIndex">
+          Email
+        </ng-template>
+        <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+          <div class="edit-icon" (click)="showEditUser(dataItem?.id)"></div><label>{{dataItem?.email}}</label>
+        </ng-template>
+      </kendo-grid-column>
+      <kendo-grid-column class="kendo-grid-column-no-padding" field="status" title="Status">
+        <ng-template kendoGridFilterCellTemplate let-filter>
+          <user-status-list-filter [id]="statusId" (idEvent)="statusId = $event"></user-status-list-filter>
+        </ng-template>
+        <ng-template kendoGridHeaderTemplate
+                     let-column
+                     let-columnIndex="columnIndex">
+          Status
+        </ng-template>
+        <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+          <label>{{dataItem?.status}}</label>
+        </ng-template>
+      </kendo-grid-column>
+      <kendo-grid-column class="kendo-grid-column-no-padding" field="role" title="Role">
+        <ng-template kendoGridFilterCellTemplate let-filter>
+          <role-list-filter [id]="roleId" (idEvent)="roleId = $event"></role-list-filter>
+        </ng-template>
+        <ng-template kendoGridHeaderTemplate
+                     let-column
+                     let-columnIndex="columnIndex">
+          Role
+        </ng-template>
+        <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+          <label>{{dataItem?.role}}</label>
+        </ng-template>
+      </kendo-grid-column>
+      <kendo-grid-column class="kendo-grid-column-no-padding" field="last_Login" title="Last_Login" [filterable]="false">
+      </kendo-grid-column>
+      <kendo-grid-column class="kendo-grid-column-no-padding">
+        <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+          <button class="btn btn-primary" (click)="resetPassword(dataItem?.id)">Reset Password</button>
+        </ng-template>
+      </kendo-grid-column>
+    </kendo-grid>
+  }
+</section>

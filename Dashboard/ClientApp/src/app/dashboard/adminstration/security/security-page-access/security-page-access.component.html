@@ -1,0 +1,43 @@
+@for (child_page of pages(); track child_page) {
+<li>
+    @if(child_page.navigatable)
+    {
+    <mat-checkbox [checked]="hasPageAccess(child_page.id)"
+                  (click)="changePageAccess(child_page.id)"
+                  name="page_name"
+                  [disabled]="!role_id"
+                  id="page_id">{{ child_page.friendly_Name }}</mat-checkbox>
+    }
+    @else
+    {
+    <label [class]="role_id ? '' : 'disabled'" >{{ child_page.friendly_Name }}</label>
+    }
+    <ul class="mx-4">
+      @for (control of controls(child_page.id); track control) {
+      <li>
+        <ul>
+          <mat-checkbox [checked]="hasControlAccess(child_page.id, control.id)"
+                        (click)="changeControlAccess(child_page.id, control.id)"
+                        name="control_name"
+                        [disabled]="!role_id"
+                        id="control_id">{{ control.friendly_Description }}</mat-checkbox>
+        </ul>
+      </li>
+      }
+    </ul>
+    <ul class="mx-2">
+      <security-page-access [page_id]="child_page.id" [page]="page" [role_id]="role_id" />
+      @for (report of reports(child_page.id); track report) {
+      <li>
+        <ul>
+          <mat-checkbox [checked]="hasReportAccess(child_page.id, report.id)"
+                        (click)="changeReportAccess(child_page.id, report.id)"
+                        name="report_name"
+                        [disabled]="!role_id"
+                        id="report_id">{{ report.friendly_Description }}</mat-checkbox>
+        </ul>
+      </li>
+      }
+    </ul>
+</li>
+}

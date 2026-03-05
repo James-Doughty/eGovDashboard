@@ -1,0 +1,23 @@
+<div>
+  <select class="styled-dropdown" [(ngModel)]="merchantId">
+    <option value="" disabled>Select a Merchant</option>
+    @for (_merchant of merchants; track _merchant.id) {
+    <option [value]="_merchant.id">
+      {{ _merchant.merchant_Name }}
+    </option>
+    }
+  </select>
+</div>
+<div>
+  @if(merchantId)
+  {
+  <select class="styled-dropdown" [(ngModel)]="terminalId">
+    <option value="" disabled>Select a Terminal</option>
+    @for (_terminal of terminals; track _terminal.id) {
+    <option [value]="_terminal.id">
+      {{ _terminal.terminal_Name }}
+    </option>
+    }
+  </select>
+  }
+</div>

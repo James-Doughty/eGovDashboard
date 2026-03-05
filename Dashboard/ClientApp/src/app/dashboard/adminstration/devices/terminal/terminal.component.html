@@ -1,0 +1,65 @@
+<section class="dashboard-adminstration-devices-terminal" [ngClass]="{'invisible': isLoading}" >
+  <div class="popup-container">
+    <div class="popup-content">
+      <div class="dashboard-adminstration-devices-terminal-contianer mb-2 position-relative">
+        <div class="header">
+          <span class="h5 me-2">{{ hsn }}</span>
+          @if(session_key)
+          {
+            <button class="btn btn-danger" mat-button (click)="disconnect()">Disconnect</button>
+          }
+          @else
+          {
+            <button class="btn btn-success" mat-button (click)="connect()">Connect</button>
+          }
+        </div>
+        <form #terminalForm="ngForm" name="form">
+          @if(session_key)
+          {
+          <input type="checkbox" [(ngModel)]="beep" name="beep" id="beep" />Beep
+          <div class="d-table">
+            <div class="d-table-row">
+              <span class="d-table-cell"><button class="btn btn-primary" mat-button (click)="ping()">Ping Device</button></span>
+            </div>
+            <div class="d-table-row">
+              <span class="d-table-cell"><button class="btn btn-primary" mat-button (click)="terminalDetails()">Terminal Details</button></span>
+            </div>
+            <div class="d-table-row">
+              <span class="d-table-cell">
+                <input type="text" [(ngModel)]="display_text" name="display_text" />
+              </span>
+              <span class="d-table-cell">
+                <button class="btn btn-primary" mat-button (click)="display()">Set Display</button><button class="btn btn-primary" mat-button (click)="clearDisplay()">Clear Display</button>
+              </span>
+            </div>
+            <div class="d-table-row">
+              <span class="d-table-cell">
+                Amount:<input type="text" [(ngModel)]="amount" name="amount_text" />
+                <input type="checkbox" [(ngModel)]="confirmAmount" name="confirmAmount" id="confirmAmount" />Confirm Amount
+              </span>
+              <span class="d-table-cell">
+                <button class="btn btn-primary" mat-button (click)="readCard()">Read Card</button>                
+              </span>
+            </div>
+            <div class="d-table-row">
+              <span class="d-table-cell">
+                Prompt:<input type="text" [(ngModel)]="prompt" name="prompt_text" />
+              </span>
+              <span class="d-table-cell">
+                <button class="btn btn-primary" mat-button (click)="readInput()">Read Input</button>
+                <button class="btn btn-primary" mat-button (click)="readConfirmation()">Read Confirmation</button>
+              </span>
+            </div>
+            <div class="d-table-row">
+              <span class="d-table-cell"><button class="btn btn-primary" mat-button (click)="readManual()">Read Manual</button></span>
+            </div>
+          </div>
+          }
+          <div class="buttons d-flex justify-content-evenly position-absolute top-100 start-50 translate-middle">
+            <button class="close-button btn btn-warning m-1" mat-button (click)="onCloseClick()" [disabled]="isProcessing">Close</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

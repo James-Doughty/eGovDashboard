@@ -1,0 +1,56 @@
+<section class="void-confirmation">
+  <div class="popup-container">
+    <div class="popup-content">
+      @if (isCreditCard) {
+      <span>
+        <input type="checkbox"
+               [value]="preventBankTransmit" [checked]="preventBankTransmit"
+               class="void-confirmation-preventBankTransmit"
+               (change)="onPreventBankTransmitSelect($event)" /><label class="no-bank-transmit-label label">Do not transmit to Bank</label>
+      </span>
+      }
+      @if (isAch) {
+      <span>
+        <input type="checkbox"
+               [value]="Return" [checked]="Return"
+               class="void-confirmation-return"
+               (change)="onPreventBankTransmitSelect($event)" /><label class="no-bank-transmit-label label">Return</label>
+      </span>
+      }
+      <div>
+        <label class="iotptransid-label label" label>Iotp Trans Id:</label><span class="iotptransid">{{iotptrans_Id}}</span>
+      </div>
+      <div>
+        <label class="capture-date-label label">Date/Time:</label><span class="capture-date">{{capture_Date  | date: 'M/d/yy h:m:ss a'}}</span>
+      </div>
+      @for (split of splits; track split) {
+      <div>
+        <div>
+          <label class="merchant-label label">Merchant:</label><span class="merchant">{{merchant_Name(split)}}</span>
+        </div>
+        <div>
+          <label class="terminal-label label">Terminal:</label><span class="terminal">{{terminal_Name(split)}}</span>
+        </div>
+        <div>
+          <label class="amount-label label">Amount:</label><span class="split-amount">{{split_Amount(split) | currency: 'USD'}}</span>
+        </div>
+      </div>
+      }
+      <div>
+        <div class="comments-label">
+          Comments:
+        </div>
+        <kendo-textarea placeholder="Add any additional comments"
+                        [rows]="3"
+                        [(ngModel)]="comments"
+                        class="comments"
+                        resizable="vertical">
+        </kendo-textarea>
+      </div>
+      <div class="buttons">
+        <button class="void-button" mat-button (click)="onVoidClick()">Void</button>
+        <button class="close-button" mat-button (click)="onCloseClick()">Close</button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,313 @@
+<section class="transactions-details">
+  @if (!initalLoad) {
+    <span class="main-container">
+      <span class="transactions-details">
+        @if (!loading) {
+          <span class="fa fa-refresh transactions-details-fa-refresh"></span>
+        }
+        @if (loading) {
+          <span class="fa fa-refresh fa-spin transactions-details-fa-spin"></span>
+        }
+        <label class="transactions-details-totalCount">Total Count:</label>{{ totalCount  | number}}
+        <label class="transactions-details-totalAmount">Total Amount:</label>{{ totalAmount  | currency: 'USD'}}
+      </span>
+      <span class="search">
+        <span class="search-box">
+          <input type="text" [(ngModel)]="searchValue" placeholder="Search" (blur)="fetchData()" class="search-input" />
+          <i class="bi bi-search search-icon"></i>
+        </span>
+      </span>
+    </span>
+  }
+  <ng-template #customer_template let-anchor>
+    <transaction-details-tooltip-customer [transaction]="transaction(anchor.nativeElement.getAttribute('data-transactionId'))"></transaction-details-tooltip-customer>
+  </ng-template>
+  <ng-template #payment_template let-anchor>
+    <transaction-details-tooltip-payment [transaction]="transaction(anchor.nativeElement.getAttribute('data-transactionId'))"></transaction-details-tooltip-payment>
+  </ng-template>
+  <ng-template #payment_split_template let-anchor>
+    <transaction-details-tooltip-payment-split [transaction]="transaction(anchor.nativeElement.getAttribute('data-transactionId'))"></transaction-details-tooltip-payment-split>
+  </ng-template>
+  <ng-template #status_history_template let-anchor>
+    <transaction-details-tooltip-status-history [transaction]="transaction(anchor.nativeElement.getAttribute('data-transactionId'))"></transaction-details-tooltip-status-history>
+  </ng-template>
+  <ng-template #oasis_template let-anchor>
+    <transaction-details-tooltip-oasis [transaction]="transaction(anchor.nativeElement.getAttribute('data-transactionId'))"></transaction-details-tooltip-oasis>
+  </ng-template>
+  <div class="grid-container">
+    @if (!initalLoad) {
+      <kendo-grid [data]="gridView"
+        (scrollBottom)="loadNextResults()"
+        [navigable]="true"
+        #gridview
+        [resizable]="true"
+        [sort]="sort"
+        [sortable]="true"
+        [class]="'gridView'"
+        (sortChange)="sortChange($event)"
+        >
+        <kendo-grid-column field="Iotptrans_Id">
+          <ng-template kendoGridHeaderTemplate
+            let-column
+            let-columnIndex="columnIndex">
+            IOTP Trans Id
+          </ng-template>
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <span class="text-nowrap" >
+              @if (isVoidRefundable(dataItem)) {
+                <input type="checkbox" [checked]="includedMassVoidRefund(dataItem)"
+                  (change)="onCheckboxMassVoidRefund(dataItem)"
+                  >
+                }<span kendoTooltip title="{{ dataItem.iotp_Transaction!.iotptrans_Id }}">{{ dataItem.iotp_Transaction!.iotptrans_Id }}</span>
+              </span>
+            </ng-template>
+          </kendo-grid-column>
+          <kendo-grid-column field="Capture_Date">
+            <ng-template kendoGridHeaderTemplate
+              let-column
+              let-columnIndex="columnIndex">
+              Captured
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+              {{ dataItem.iotp_Transaction!.capture_Date | date: 'M/d/yy h:m:ss a' }}
+            </ng-template>
+          </kendo-grid-column>
+          <kendo-grid-column class="kendo-grid-column-no-padding" field="Customer_Name">
+            <ng-template kendoGridHeaderTemplate
+              let-column
+              let-columnIndex="columnIndex">
+              Customer
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+              <span kendoTooltip
+                filter="span.customer_template_data"
+                [tooltipTemplate]="customer_template">
+                <span class="tool-tip-full-cell-size customer_template_data" [attr.data-transactionId]="dataItem.iotp_Transaction!.id">
+                  @if (!(dataItem.iotp_Customer!.first_Name || dataItem.iotp_Customer!.last_Name)) {
+                    <label>{{dataItem.iotp_Customer!.company}}</label>
+                  }
+                  @if ((dataItem.iotp_Customer!.first_Name || dataItem.iotp_Customer!.last_Name)) {
+                    <label class="transactions-details-first_Name">{{ dataItem.iotp_Customer!.first_Name}}</label>
+                  }
+                  @if ((dataItem.iotp_Customer!.first_Name || dataItem.iotp_Customer!.last_Name)) {
+                    <label class="transactions-details-last_Name px-1">{{ dataItem.iotp_Customer!.last_Name}}</label>
+                  }
+                </span>
+              </span>
+            </ng-template>
+          </kendo-grid-column>
+          <kendo-grid-column class="kendo-grid-column-no-padding">
+            <ng-template kendoGridHeaderTemplate
+              let-column
+              let-columnIndex="columnIndex">
+              Status
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+              <span kendoTooltip
+                filter="span.status_template_data"
+                [tooltipTemplate]="status_history_template">
+                <span class="tool-tip-full-cell-size status_template_data" [attr.data-transactionId]="dataItem.iotp_Transaction!.id">
+                  <label>{{ dataItem.iotp_Transaction!.status_Description }}</label>
+                </span>
+              </span>
+            </ng-template>
+          </kendo-grid-column>
+          <kendo-grid-column class="kendo-grid-column-no-padding" field="Amount">
+            <ng-template kendoGridHeaderTemplate
+              let-column
+              let-columnIndex="columnIndex">
+              Amount
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+              <span kendoTooltip
+                filter="span.payment_split_template_data"
+                [tooltipTemplate]="payment_split_template">
+                <span class="tool-tip-full-cell-size payment_split_template_data" [attr.data-transactionId]="dataItem.iotp_Transaction!.id">
+                  <label>{{ dataItem.iotp_Transaction!.amount | currency: 'USD' }}</label>
+                  @if (dataItem.iotp_Trans_Refund) {
+                    <label>({{ refundAmount(dataItem) | currency: 'USD' }})</label>
+                  }
+                </span>
+              </span>
+            </ng-template>
+          </kendo-grid-column>
+          <kendo-grid-column class="kendo-grid-column-no-padding" field="Account">
+            <ng-template kendoGridHeaderTemplate
+              let-column
+              let-columnIndex="columnIndex">
+              Account
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+              <span kendoTooltip
+                filter="span.payment_template_data"
+                [tooltipTemplate]="payment_template">
+                <span class="tool-tip-full-cell-size payment_template_data" [attr.data-transactionId]="dataItem.iotp_Transaction!.id">
+                  <label>{{ accountNumber(dataItem) }}</label>
+                </span>
+              </span>
+            </ng-template>
+          </kendo-grid-column>
+          <ng-template kendoGridNoRecordsTemplate>
+            @if (loading) {
+              <p>Searching</p>
+            }
+            @if (!loading) {
+              <p>There is no data to display.</p>
+            }
+          </ng-template>
+        </kendo-grid>
+      }
+    </div>
+  </section>
+
+  {{_selectedItems | json}}
+
+  <div style="display:none">
+    <div>
+      Location
+    </div>
+    <div>
+      MID
+    </div>
+    <div>
+      Serial #
+    </div>
+    <div style="color:green">
+      Date
+    </div>
+    <div>
+      Method
+    </div>
+    <div style="color:green">
+      Name
+    </div>
+    <div style="color:green">
+      Company
+    </div>
+    <div style="color:green">
+      Brand
+    </div>
+    <div style="color:green">
+      Last 4
+    </div>
+    <div style="color:green">
+      Amount
+    </div>
+    <div style="color:green">
+      Auth Code
+    </div>
+    <div style="color:green">
+      Status
+    </div>
+    <div>
+      Parent Transaction #
+    </div>
+    <div style="color:green">
+      User
+    </div>
+    <div>
+      Plan ID
+    </div>
+    <div>
+      Currency
+    </div>
+    <div>
+      Tip
+    </div>
+    <div>
+      Plan Name
+    </div>
+    <div>
+      Order ID
+    </div>
+    <div>
+      Invoice #
+    </div>
+    <div>
+      Purchase #
+    </div>
+    <div>
+      Tax Amount
+    </div>
+    <div>
+      Refund Reason
+    </div>
+    <div>
+      Front End
+    </div>
+    <div style="color:green">
+      Settlement Date
+    </div>
+    <div style="color:green">
+      Capture Date
+    </div>
+    <div>
+      Server #
+    </div>
+    <div>
+      Server Name
+    </div>
+    <div>
+      Transaction Source
+    </div>
+    <div>
+      App Version
+    </div>
+    <div>
+      Convenience Fee
+    </div>
+    <div>
+      Credit Card Surcharge
+    </div>
+    <div>
+      AVS Response
+    </div>
+    <div>
+      Token
+    </div>
+    <div style="color:green">
+      Address
+    </div>
+    <div style="color:green">
+      City
+    </div>
+    <div style="color:green">
+      State
+    </div>
+    <div style="color:green">
+      Zip
+    </div>
+    <div style="color:green">
+      Phone Number
+    </div>
+    <div style="color:green">
+      Email
+    </div>
+    <div>
+      Token Source
+    </div>
+    <div>
+      Terminal ID
+    </div>
+    <div>
+      Entry Method
+    </div>
+    <div>
+      Return Code
+    </div>
+    <div>
+      Rejected Transaction #
+    </div>
+    <div>
+      Gateway Batch #
+    </div>
+    <div>
+      Response
+    </div>
+    <div>
+      Funded Batch #
+    </div>
+    <div>
+      Deposit ID
+    </div>
+  </div>

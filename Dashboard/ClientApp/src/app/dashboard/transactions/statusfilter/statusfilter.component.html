@@ -1,0 +1,11 @@
+<section class="dashboard-transactions-statusfilter">
+  <label class="clear" (click)="clear()">Clear</label>
+  @for (iotp_Transaction_Status of Iotp_Transaction_Statuses; track iotp_Transaction_Status) {
+    <div class="wrapper">
+      <input type="checkbox" [id]="iotp_Transaction_Status.id" [checked]="iotp_Transaction_Status.include"
+        class="checkbox"
+        [value]="iotp_Transaction_Status" (change)="onIotp_Transaction_Status_Select($event,iotp_Transaction_Status)">
+      <label class="label" [for]="iotp_Transaction_Status.id">{{ iotp_Transaction_Status.status_Description }}</label>
+    </div>
+  }
+</section>

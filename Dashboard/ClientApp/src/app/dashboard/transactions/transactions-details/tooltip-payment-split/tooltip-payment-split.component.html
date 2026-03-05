@@ -1,0 +1,22 @@
+<section class="dashboard-transactions-transactions-details-tooltip-payment-split">
+  <div class="d-table">
+    @for (split of merchant_Terminal_Split; track split) {
+      <div class="d-table-row">
+        <span class="d-table-cell service-merchant-terminal">
+          @if (split.serviceFee) {
+            <label class="service-fee-label">*</label>
+          }
+          <label class="terminal-name-label">
+            {{split.terminal_Name}}
+          </label>
+        </span>
+        <span class="d-table-cell amount">
+          <label class="px-1 amount-label">{{ split.split_Amount | currency: 'USD' }}</label>
+          @if (refundAmount(split.tid) > 0) {
+            <label class="refund-label">({{refundAmount(split.tid)  | currency: 'USD'}})</label>
+          }
+        </span>
+      </div>
+    }
+  </div>
+</section>

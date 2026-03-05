@@ -1,0 +1,328 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <SpaRoot>ClientApp\</SpaRoot>
+    <SpaProxyServerUrl>https://localhost:4200</SpaProxyServerUrl>
+    <SpaProxyLaunchCommand>npm start</SpaProxyLaunchCommand>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Azure.Core" Version="1.51.1" />
+    <PackageReference Include="Azure.Identity" Version="1.18.0" />
+    <PackageReference Include="MediatR" Version="14.1.0" />
+    <PackageReference Include="Microsoft.AspNetCore.SpaProxy" Version="10.0.3" />
+    <PackageReference Include="Microsoft.AspNetCore.SpaServices.Extensions" Version="10.0.3" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.3" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.3" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.3" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.3" />
+    <PackageReference Include="Microsoft.IdentityModel.Logging" Version="8.16.0" />
+    <PackageReference Include="Microsoft.Net.Sdk.Compilers.Toolset" Version="10.0.103" />
+    <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+    <PackageReference Include="Serilog.Settings.Configuration" Version="10.0.0" />
+    <PackageReference Include="Serilog.Sinks.Email" Version="4.1.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Don't publish the SPA source files, but do show them in the project files list -->
+    <Compile Remove="ClientApp\src\app\dashboard\adminstration\profiles\profile\profile-merchant-popup\**" />
+    <Content Remove="$(SpaRoot)**" />
+    <Content Remove="ClientApp\src\app\dashboard\adminstration\profiles\profile\profile-merchant-popup\**" />
+    <EmbeddedResource Remove="ClientApp\src\app\dashboard\adminstration\profiles\profile\profile-merchant-popup\**" />
+    <None Remove="$(SpaRoot)**" />
+    <None Remove="ClientApp\src\app\dashboard\adminstration\profiles\profile\profile-merchant-popup\**" />
+    <None Include="$(SpaRoot)**" Exclude="$(SpaRoot)node_modules\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="ClientApp\src\app\auth-guard.ts" />
+    <None Remove="ClientApp\src\app\auth_Guard_Service.ts" />
+    <None Remove="ClientApp\src\app\dashboard\adminstration\profiles\profile\profile-merchant-popup\profile-merchant-popup.component.html" />
+    <None Remove="ClientApp\src\app\dashboard\adminstration\profiles\profile\profile-merchant-popup\profile-merchant-popup.component.scss" />
+    <None Remove="ClientApp\src\app\dashboard\adminstration\profiles\profile\profile-merchant-popup\profile-merchant-popup.component.spec.ts" />
+    <None Remove="ClientApp\src\app\dashboard\adminstration\profiles\profile\profile-merchant-popup\profile-merchant-popup.component.ts" />
+    <None Remove="ClientApp\src\app\directive\comparepassword.directive.ts" />
+    <None Remove="ClientApp\src\app\interceptor\DateInterceptor.ts" />
+    <None Remove="ClientApp\src\app\interceptor\TokenInterceptor.ts" />
+    <None Remove="ClientApp\src\app\directive\password-complexity.directive.ts" />
+    <None Remove="ClientApp\src\app\Model\Custom\AmountFilter.ts" />
+    <None Remove="ClientApp\src\app\Model\Custom\Comment.ts" />
+    <None Remove="ClientApp\src\app\Model\Custom\DateType.ts" />
+    <None Remove="ClientApp\src\app\Model\Custom\GoogleConfiguration.ts" />
+    <None Remove="ClientApp\src\app\Model\Custom\Iotp_Transaction_Status_Filter_Model.ts" />
+    <None Remove="ClientApp\src\app\Model\Custom\LoginPage.ts" />
+    <None Remove="ClientApp\src\app\Model\Custom\PasswordConfig.ts" />
+    <None Remove="ClientApp\src\app\Model\Custom\PasswordConfigResult.ts" />
+    <None Remove="ClientApp\src\app\Model\Custom\RefundCancelConfirmation.ts" />
+    <None Remove="ClientApp\src\app\Model\Custom\RefundConfirmation.ts" />
+    <None Remove="ClientApp\src\app\Model\Custom\Token.ts" />
+    <None Remove="ClientApp\src\app\Model\Custom\transactionDateFilters.ts" />
+    <None Remove="ClientApp\src\app\Model\Custom\transactionDateFiltersFloating.ts" />
+    <None Remove="ClientApp\src\app\Model\Custom\TransactionDateFiltersSpecific.ts" />
+    <None Remove="ClientApp\src\app\Model\Custom\TransactionFilter.ts" />
+    <None Remove="ClientApp\src\app\Model\Custom\UserMerchant_Filter_Model.ts" />
+    <None Remove="ClientApp\src\app\Model\Custom\UserNameConfig.ts" />
+    <None Remove="ClientApp\src\app\Model\Custom\UserNamePasswordConfiguration.ts" />
+    <None Remove="ClientApp\src\app\Model\Custom\UserTerminal_Filter_Model.ts" />
+    <None Remove="ClientApp\src\app\Model\Custom\VoidCancelConfirmation.ts" />
+    <None Remove="ClientApp\src\app\Model\Custom\VoidConfirmation.ts" />
+    <None Remove="ClientApp\src\app\Pipe\currency-to-text.ts" />
+    <None Remove="ClientApp\src\app\Pipe\FirstCharacterPipe.ts" />
+    <None Remove="ClientApp\src\app\Pipe\GroupByPipe.ts" />
+    <None Remove="ClientApp\src\app\Pipe\OrderBy.ts" />
+    <None Remove="ClientApp\src\app\Pipe\PhoneNumberPipe.ts" />
+    <None Remove="ClientApp\src\app\service\AccountType.service.ts" />
+    <None Remove="ClientApp\src\app\service\Auth.service.ts" />
+    <None Remove="ClientApp\src\app\service\Comment.service.ts" />
+    <None Remove="ClientApp\src\app\service\Configuration.service.ts" />
+    <None Remove="ClientApp\src\app\service\ContactType.service.ts" />
+    <None Remove="ClientApp\src\app\service\Dashboard.service.ts" />
+    <None Remove="ClientApp\src\app\service\Device.service.ts" />
+    <None Remove="ClientApp\src\app\service\DynamicConfiguration.service.ts" />
+    <None Remove="ClientApp\src\app\service\ExportTransactions.service.ts" />
+    <None Remove="ClientApp\src\app\service\FormsAuth.service.ts" />
+    <None Remove="ClientApp\src\app\service\GoogleAuth.service.ts" />
+    <None Remove="ClientApp\src\app\service\GoogleRecaptcha.ts" />
+    <None Remove="ClientApp\src\app\service\Google_Button_Service.ts" />
+    <None Remove="ClientApp\src\app\service\Google_Configuration_Service.ts" />
+    <None Remove="ClientApp\src\app\service\Grid_Devices.ts" />
+    <None Remove="ClientApp\src\app\service\InvoiceGroups.service.ts" />
+    <None Remove="ClientApp\src\app\service\Invoices.service.ts" />
+    <None Remove="ClientApp\src\app\service\InvoicesEmail.service.ts" />
+    <None Remove="ClientApp\src\app\service\Invoice_Charge_TypeService.service.ts" />
+    <None Remove="ClientApp\src\app\service\Invoice_Detail.service.ts" />
+    <None Remove="ClientApp\src\app\service\Invoice_Group_Detail.service.ts" />
+    <None Remove="ClientApp\src\app\service\Iotp_CountryService.service.ts" />
+    <None Remove="ClientApp\src\app\service\Iotp_Transaction_Status.service.ts" />
+    <None Remove="ClientApp\src\app\service\Merchant.service.ts" />
+    <None Remove="ClientApp\src\app\service\MerchantTerminal.service.ts" />
+    <None Remove="ClientApp\src\app\service\MicrosoftAuth.service.ts" />
+    <None Remove="ClientApp\src\app\service\MsalConfig.service.ts" />
+    <None Remove="ClientApp\src\app\service\NewAccount.service.ts" />
+    <None Remove="ClientApp\src\app\service\notice.service.ts" />
+    <None Remove="ClientApp\src\app\service\NotificationType.service.ts" />
+    <None Remove="ClientApp\src\app\service\Notification_Terminals.service.ts" />
+    <None Remove="ClientApp\src\app\service\password.validator.ts" />
+    <None Remove="ClientApp\src\app\service\PasswordReset.service.ts" />
+    <None Remove="ClientApp\src\app\service\ProcessorService.service.ts" />
+    <None Remove="ClientApp\src\app\service\Profile.service.ts" />
+    <None Remove="ClientApp\src\app\service\RandomStringGenerator.service.ts" />
+    <None Remove="ClientApp\src\app\service\Receipt.service.ts" />
+    <None Remove="ClientApp\src\app\service\Refresh_Token_Service.ts" />
+    <None Remove="ClientApp\src\app\service\Script.service.ts" />
+    <None Remove="ClientApp\src\app\service\Security.service.ts" />
+    <None Remove="ClientApp\src\app\service\Terminal.service.ts" />
+    <None Remove="ClientApp\src\app\service\Transaction.service.ts" />
+    <None Remove="ClientApp\src\app\service\TransactionGrid.service.ts" />
+    <None Remove="ClientApp\src\app\service\Transaction_Watcher.service.ts" />
+    <None Remove="ClientApp\src\app\service\Twilio.service.ts" />
+    <None Remove="ClientApp\src\app\service\UserAccount.service.ts" />
+    <None Remove="ClientApp\src\app\service\UserPayload.service.ts" />
+    <None Remove="ClientApp\src\environments\environment.hmr.ts" />
+    <None Remove="ClientApp\src\StyleSheet.css" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="ClientApp\src\StyleSheet.css">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <TypeScriptCompile Include="ClientApp\src\app\auth-guard.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\auth_Guard_Service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\directive\comparepassword.directive.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\interceptor\DateInterceptor.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\interceptor\TokenInterceptor.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\directive\password-complexity.directive.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Model\Custom\AmountFilter.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Model\Custom\DateType.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\Model\Custom\LoginPage.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Model\Custom\PasswordConfigResult.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\Model\Custom\PasswordConfig.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Model\Custom\RefundCancelConfirmation.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\Model\Custom\Token.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Model\Custom\TransactionFilter.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Model\Custom\UserNameConfig.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Model\Custom\UserNamePasswordConfiguration.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Model\Custom\VoidCancelConfirmation.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\Model\Custom\GoogleConfiguration.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\Model\Custom\Comment.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\Model\Custom\VoidConfirmation.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\Model\Custom\RefundConfirmation.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Model\Custom\TransactionDateFiltersSpecific.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\Model\Custom\TransactionDateFiltersFloating.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\Model\Custom\TransactionDateFilters.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Model\Custom\Iotp_Transaction_Status_Filter_Model.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\Model\Custom\UserTerminal_Filter_Model.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\Model\Custom\UserMerchant_Filter_Model.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Pipe\currency-to-text.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Pipe\FirstCharacterPipe.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Pipe\GroupByPipe.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Pipe\OrderBy.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Pipe\PhoneNumberPipe.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\Comment.service.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\service\Receipt.service.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\service\ContactType.service.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\service\Google_Button_Service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\Google_Configuration_Service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\Iotp_CountryService.service.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\service\Profile.service.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\service\Notification_Terminals.service.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\service\NotificationType.service.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\service\DynamicConfiguration.service.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\service\Device.service.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\service\Grid_Devices.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\service\ProcessorService.service.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\service\Dashboard.service.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\service\AccountType.service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\Auth.service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\ExportTransactions.service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\FormsAuth.service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\GoogleAuth.service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\GoogleRecaptcha.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\Configuration.service.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\service\Invoice_Charge_TypeService.service.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\service\Invoice_Group_Detail.service.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\service\InvoiceGroups.service.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\service\InvoicesEmail.service.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\service\Invoice_Detail.service.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\service\Invoices.service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\Iotp_Transaction_Status.service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\Merchant.service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\MerchantTerminal.service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\MicrosoftAuth.service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\MsalConfig.service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\notice.service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\RandomStringGenerator.service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\Refresh_Token_Service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\Security.service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\Transaction.service.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\service\Transaction_Watcher.service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\Twilio.service.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\Validator\password.validator.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\NewAccount.service.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="ClientApp\src\app\service\PasswordReset.service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\Script.service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\Terminal.service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\TransactionGrid.service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\UserAccount.service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\service\UserPayload.service.ts" />
+    <TypeScriptCompile Include="ClientApp\src\environments\environment.hmr.ts" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="ClientApp\src\app\Model\Base\" />
+    <Folder Include="ClientApp\src\app\WebApi\Base\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BusinessObjectLayer\BusinessObjectLayer.csproj" />
+    <ProjectReference Include="..\Controller\Controller.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="xappsettings.Development.json">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Content>
+    <Content Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+    <Target Name="DebugEnsureNodeEnv" BeforeTargets="Build" Condition=" '$(Configuration)' == 'Debug' And !Exists('$(SpaRoot)node_modules') ">
+    <!-- Ensure Node.js is installed -->
+    <Exec Command="node --version" ContinueOnError="true">
+      <Output TaskParameter="ExitCode" PropertyName="ErrorCode" />
+    </Exec>
+    <Error Condition="'$(ErrorCode)' != '0'" Text="Node.js is required to build and run this project. To continue, please install Node.js from https://nodejs.org/, and then restart your command prompt or IDE." />
+    <Message Importance="high" Text="Restoring dependencies using 'npm'. This may take several minutes..." />
+    <Exec WorkingDirectory="$(SpaRoot)" Command="npm install" />
+  </Target>
+  
+  <Target Name="PublishRunWebpack" AfterTargets="ComputeFilesToPublish">
+    <!-- As part of publishing, ensure the JS resources are freshly built in production mode -->
+    <Exec WorkingDirectory="$(SpaRoot)" Command="npm install" />
+    <Exec WorkingDirectory="$(SpaRoot)" Command="npm run build -- --configuration production" />
+
+    <!-- Include the newly-built files in the publish output -->
+    <ItemGroup>
+      <DistFiles Include="$(SpaRoot)dist\**; $(SpaRoot)dist-server\**" />
+      <ResolvedFileToPublish Include="@(DistFiles->'%(FullPath)')" Exclude="@(ResolvedFileToPublish)">
+        <RelativePath>wwwroot\%(RecursiveDir)%(FileName)%(Extension)</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
+</Project>

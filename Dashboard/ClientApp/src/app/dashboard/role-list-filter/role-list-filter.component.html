@@ -1,0 +1,10 @@
+<section class="dashboard-adminstration-role-list-filter">
+  <select class="styled-dropdown" [(ngModel)]="selectedRoleId">
+    <option value="-1">-All-</option>
+    @for (role of roles; track role) {
+      <option [value]="role.id">
+        {{ role.role }}
+      </option>
+    }
+  </select>
+</section>

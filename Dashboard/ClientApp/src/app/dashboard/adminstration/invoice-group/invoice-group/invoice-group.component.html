@@ -1,0 +1,172 @@
+@if (!initalLoad) {
+<section class="dashboard-account">
+  <form #userForm="ngForm">
+    <div class="container py-2 h-100">
+      <div class="row d-flex justify-content-center align-items-center h-100">
+        <div class="">
+          <div class="">
+            @if(!isEditingTerminals){
+            <div class="card-body p-5 text-center">
+              <div class="h3">{{action}} Invoice Group</div>
+              <div class="h5">
+                Group Name:
+              </div>
+              <div class="w-100">
+                <input type="text" [(ngModel)]="group_Name" name="group_Name" />
+              </div>
+              <div class="h5">
+                Email Address(es):
+              </div>
+              <div>
+                <textarea [(ngModel)]="eMail_Address" name="eMail_Address" rows="5" class="w-100"></textarea>
+              </div>
+              <div class="h5">
+                Terminals<div class="edit-icon" (click)="showEditTerminals()"></div>
+              </div>
+              <div class="text-start">
+                @for(terminal of terminals; track terminal.terminal_Id)
+                {
+                <div>{{terminal.terminal_Name}}</div>
+                }
+              </div>
+            </div>
+            }
+            @else
+            {
+            <div class="card-body p-5 text-center gridView">
+              <button mat-raised-button color="primary" (click)="closeMerchantTerminal()">Close</button>
+              <div class="text-start">
+                @if (!loading) {
+                <span class="fa fa-refresh merchant-terminals-fa-refresh" (click)="refresh()"></span>
+                }
+                @if (loading) {
+                <span class="fa fa-refresh fa-spin merchant-terminals-fa-spin"></span>
+                }
+                <kendo-grid [data]="gridView"
+                            (scrollBottom)="loadNextResults()"
+                            [navigable]="true"
+                            #gridview
+                            [resizable]="true"
+                            [sort]="sort"
+                            [sortable]="true"
+                            [class]="'gridView gridViewBottomPadding'"
+                            (sortChange)="sortChange($event)"
+                            [kendoGridExpandDetailsBy]="expandDetailsBy"
+                            [(expandedDetailKeys)]="expandedDetailKeys"
+                            [filterable]="true">
+                  <kendo-grid-column class="kendo-grid-column-no-padding" field="merchant_Name">
+                    <ng-template kendoGridFilterCellTemplate let-filter>
+                      <input type="text" [(ngModel)]="merchant_Name" name="merchant_NameFilter" id="merchant_NameFilter" class="merchant-name-filter" />
+                    </ng-template>
+                    <ng-template kendoGridHeaderTemplate
+                                 let-column
+                                 let-columnIndex="columnIndex">
+                      Merchant
+                    </ng-template>
+                    <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                      <label>{{dataItem?.merchant_Name}}</label>
+                      <span class="mx-2">
+                        <mat-checkbox [checked]="false"
+                                      name="check_all"
+                                      (click)="changeCheckStatus(dataItem, true, $event)"
+                                      id="check_all">Check All</mat-checkbox>
+                        <mat-checkbox [checked]="false"
+                                      name="uncheck_all"
+                                      (click)="changeCheckStatus(dataItem, false, $event)"
+                                      id="uncheck_all">Uncheck All</mat-checkbox>
+                      </span>
+                    </ng-template>
+                  </kendo-grid-column>
+                  <kendo-grid-column class="kendo-grid-column-no-padding" field="mid"
+                                 [width]="200">
+                    <ng-template kendoGridFilterCellTemplate let-filter>
+                      <input type="text" [(ngModel)]="mid" id="midFilter" name="midFilter" class="mid-filter" />
+                    </ng-template>
+                    <ng-template kendoGridHeaderTemplate
+                                 let-column
+                                 let-columnIndex="columnIndex">
+                      MID
+                    </ng-template>
+                    <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                      <div class="d-flex justify-content-between">
+                        <label>{{dataItem?.mid}}</label>
+                      </div>
+                    </ng-template>
+                  </kendo-grid-column>
+                  <kendo-grid-column class="kendo-grid-column-no-padding text-end" field="terminals" [filterable]="false"
+                                     [width]="100">
+                    <ng-template kendoGridHeaderTemplate
+                                 let-column
+                                 let-columnIndex="columnIndex">
+                      Terminals
+                    </ng-template>
+                    <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                      @if (dataItem?.terminals?.length > 0) {
+                      <span class="tool-tip-full-cell-size merchant_template_data" [attr.data-merchantId]="dataItem.id">
+                        <label>{{ dataItem?.terminals?.length }}</label>
+                      </span>
+                      }
+                      @if (dataItem?.terminals?.length <= 0) {
+                      <span>
+                        <span class="tool-tip-full-cell-size merchant_template_data">
+                          <label>0</label>
+                        </span>
+                      </span>
+                      }
+                    </ng-template>
+                  </kendo-grid-column>
+                  <ng-template kendoGridDetailTemplate let-dataItem>
+                    <div class="d-flex flex-column">
+                      @for(terminal of dataItem?.terminals; track terminal.id)
+                      {
+                      <div class="d-flex">
+                        <mat-checkbox [checked]="isTerminalSelected(terminal.id)"
+                                      (click)="changeTerminalAccess(terminal)"
+                                      name="terminal_access"
+                                      id="terminal_access">{{terminal.terminal_Name}}</mat-checkbox>
+                        @if(isTerminalSelected(terminal.id))
+                        {
+                        <span class="mx-2">
+                          <span>
+                            <kendo-numerictextbox [value]="getTerminalServiceFeeAmount(terminal)" [min]="0"
+                                                  (change)="setTerminalServiceFeeAmount(terminal, $event)"
+                                                  [decimals]="2" [autoCorrect]="true" name="terminalServiceFee"
+                                                  id="terminalServiceFee"
+                                                  [style.width.px]="200"
+                                                  [spinners]="false" [step]="0">
+                              <ng-template kendoSuffixTemplate>
+                                <kendo-dropdownlist fillMode="flat"
+                                                    id="invoiceChargeTypeService_ddl"
+                                                    name="invoiceChargeTypeService_ddl"
+                                                    textField="description"
+                                                    valueField="id"
+                                                    [value]="getTerminalChargeType(terminal)"
+                                                    [style.width.px]="130"
+                                                    [data]="invoice_Charge_Type_List">
+                                </kendo-dropdownlist>
+                              </ng-template>
+                            </kendo-numerictextbox>
+                          </span>
+                        </span>
+                        }
+                      </div>
+                      }
+                    </div>
+                  </ng-template>
+                </kendo-grid>
+              </div>
+            </div>
+            }
+            @if(!isEditingTerminals){
+            <div class="mt-3 d-flex justify-content-evenly">
+              <button mat-raised-button color="primary" (click)="save()">Save</button>
+              <button mat-raised-button color="warn" (click)="close()">Cancel</button>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</section>
+}

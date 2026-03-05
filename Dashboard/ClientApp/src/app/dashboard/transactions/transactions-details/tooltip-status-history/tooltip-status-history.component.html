@@ -1,0 +1,41 @@
+<section class="dashboard-transactions-transactions-details-tooltip-status-history">
+  @for (group of iotp_Trans_History | groupBy: 'iotptrans_Id'; track group) {
+    <div class="d-table pb-2 table">
+      <div class="d-table-caption caption">
+        <span class="d-table-cell caption-wrapper">
+          <label class="caption-label">{{ group[0].iotptrans_Id }}</label>
+        </span>
+        <span class="cell-amount d-table-cell px-1 text-end w-100">
+          <label class="cell-amount-label">{{ group[0].amount | currency: 'USD' }}</label>
+        </span>
+      </div>
+      @for (history of group; track history; let isFirst = $first) {
+        <div class="d-table-row  row">
+          <span class="cell-date d-table-cell px-1 text-end">
+            @if (!history.settle_Date && !history.refund_Date && !history.void_Date) {
+              <label class="cell-date-label">{{ history.capture_Date | date: 'M/d/yy h:m:s a' }}</label>
+            }
+            @if (history.settle_Date && !history.refund_Date && !history.void_Date) {
+              <label class="cell-date-label">{{ history.settle_Date | date: 'M/d/yy h:m:ss a' }}</label>
+            }
+            @if (history.refund_Date) {
+              <label class="cell-date-label">{{ history.refund_Date | date: 'M/d/yy h:m:ss a' }}</label>
+            }
+            @if (history.void_Date) {
+              <label class="cell-date-label">{{ history.void_Date | date: 'M/d/yy h:m:ss a' }}</label>
+            }
+          </span>
+          <span class="cell-type-description d-table-cell px-1">
+            <label class="cell-type-description-label">{{ history.type_Description }}</label>
+          </span>
+          <span class="cell-status-description d-table-cell px-1">
+            <label class="cell-status-description-label">{{ history.status_Description }}</label>
+          </span>
+          <span class="cell-userid d-table-cell px-1">
+            <label class="cell-userid-label">{{ history.update_UserID }}</label>
+          </span>
+        </div>
+      }
+    </div>
+  }
+</section>

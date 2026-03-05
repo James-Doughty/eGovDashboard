@@ -1,0 +1,15 @@
+<section class="dashboard-contact-type">
+  @if (!readonly) {
+    <select class="styled-dropdown" [(ngModel)]="type" required>
+      <option value="" disabled>Select an Contact Type</option>
+      @for (contactType of contact_Types; track contactType) {
+        <option [value]="contactType.id">
+          {{ contactType.contact_Description }}
+        </option>
+      }
+    </select>
+  }
+  @if (readonly) {
+    <div>{{resolve()}}</div>
+  }
+</section>

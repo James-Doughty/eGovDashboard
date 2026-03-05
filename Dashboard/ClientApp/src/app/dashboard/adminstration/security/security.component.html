@@ -1,0 +1,80 @@
+<div>
+  <div class="d-flex">
+    <i class="fa fa-solid fa-plus" (click)="showAddRole()"></i>
+    @if(!isAdding){
+    <role [(id)]="role_id" (roleChange)="roleChange($event)"></role>
+    }
+    <button class="save-security-button btn btn-success m-1" mat-button (click)="onSaveClick()">
+      Save
+    </button>
+    @if(isAdding){
+    <button class="save-security-button btn btn-success m-1" mat-button (click)="onCancelClick()">
+      Cancel
+    </button>
+    }
+  </div>
+  isAdding{{isAdding}}isEditing{{isEditing}}
+  @if(isAdding || isEditing){
+  <div>
+    <input type="text" [(ngModel)]="role" required />
+    <mat-checkbox [(ngModel)]="external_Account"
+                  name="external_Account"
+                  id="external_Account">External Account</mat-checkbox>
+  </div>
+  <ul class="d-flex">
+    <security-page-access [page]="control_Page_Access_Model" [role_id]="role_id" class="d-flex" />
+    @for (page of pages(); track page) {
+    <li style="display:none">
+      <mat-checkbox [checked]="hasPageAccess(page.id)"
+                    (click)="changePageAccess(page.id)"
+                    name="page_name"
+                    id="page_id">{{ page.friendly_Name }}</mat-checkbox>
+      <ul class="mx-4">
+        @for (control of controls(page.id); track control) {
+        <li>
+          <ul>
+            <mat-checkbox [checked]="hasControlAccess(page.id, control.id)"
+                          (click)="changeControlAccess(page.id, control.id)"
+                          name="control_name"
+                          id="control_id">{{ control.friendly_Description }}</mat-checkbox>
+          </ul>
+        </li>
+        }
+      </ul>
+      <ul class="mx-2">
+        @for (childPage of childPages(page.id); track childPage) {
+        <li>
+          <mat-checkbox [checked]="hasPageAccess(childPage.id)"
+                        (click)="changePageAccess(childPage.id)"
+                        name="page_name"
+                        id="page_id">{{ childPage.friendly_Name }}</mat-checkbox>
+          <ul class="mx-4">
+            @for (control of controls(childPage.id); track control) {
+            <li>
+              <ul>
+                <mat-checkbox [checked]="hasControlAccess(childPage.id, control.id)"
+                              (click)="changeControlAccess(childPage.id, control.id)"
+                              name="control_name"
+                              id="control_id">{{ control.friendly_Description }}</mat-checkbox>
+              </ul>
+            </li>
+            }
+          </ul>
+        </li>
+        }
+        @for (report of reports(page.id); track report) {
+        <li>
+          <ul>
+            <mat-checkbox [checked]="hasReportAccess(page.id, report.id)"
+                          (click)="changeReportAccess(page.id, report.id)"
+                          name="report_name"
+                          id="report_id">{{ report.friendly_Description }}</mat-checkbox>
+          </ul>
+        </li>
+        }
+      </ul>
+    </li>
+    }
+  </ul>
+  }
+</div>
